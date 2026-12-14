@@ -69,6 +69,9 @@ var DICT = {
   'filter.web':      { pt: 'web', en: 'web' },
 
   'proj.linkSite': { pt: 'site ↗', en: 'website ↗' },
+  'gh.stars':        { pt: 'estrelas no GitHub', en: 'GitHub stars' },
+  'gh.forks':        { pt: 'forks no GitHub', en: 'GitHub forks' },
+  'gh.contributors': { pt: 'contribuidores', en: 'contributors' },
 
   'proj.proxy0x.alt':      { pt: 'Logo do Proxy0x com o mascote encapuzado', en: 'Proxy0x logo with its hooded mascot' },
   'proj.proxy0x.category': { pt: '01 / FERRAMENTA', en: '01 / TOOL' },

@@ -893,6 +893,60 @@ button,
   font: 9px var(--mono);
 }
 
+/* GitHub stats row — rendered at build time from github-stats.json */
+.project-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.project-stats a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: 11px var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.project-stats svg {
+  flex: none;
+  transition: transform .25s, fill .25s;
+}
+
+.project-stats a:hover {
+  color: var(--text);
+}
+
+.project-stats a:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Stars light up on hover, like GitHub's own star button */
+.project-stats .stat-stars:hover {
+  color: var(--green);
+}
+
+.project-stats .stat-stars:hover svg {
+  fill: currentColor;
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .show-more {
   display: flex;
   justify-content: center;
@@ -1504,8 +1558,13 @@ footer i {
 
   .button,
   .project.reveal,
-  .article-card.reveal {
+  .article-card.reveal,
+  .project-stats svg {
     transition: none;
+  }
+
+  .project-stats .stat-stars:hover svg {
+    transform: none;
   }
 
 }

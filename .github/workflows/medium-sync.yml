@@ -1,7 +1,8 @@
-name: Medium sync
+name: Portfolio sync
 
-# Adds new Medium articles to src/data/articles.json; the push to main
-# makes Vercel redeploy the portfolio.
+# Adds new Medium articles to src/data/articles.json and refreshes the
+# GitHub stats in src/data/github-stats.json; a push to main only
+# happens when something changed, and it makes Vercel redeploy.
 on:
   schedule:
     - cron: '17 * * * *'
@@ -27,17 +28,23 @@ jobs:
 
       - run: npm ci
 
-      - id: sync
-        run: npm run sync:medium
+      - run: npm run sync:medium
 
-      # Don't push an article that would break the deploy
-      - if: steps.sync.outputs.added != '0'
+      - run: npm run sync:github
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: changes
+        run: echo "changed=$(git status --porcelain src/data src/assets/images | wc -l)" >> "$GITHUB_OUTPUT"
+
+      # Don't push anything that would break the deploy
+      - if: steps.changes.outputs.changed != '0'
         run: npm run build
 
-      - if: steps.sync.outputs.added != '0'
+      - if: steps.changes.outputs.changed != '0'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/articles.json src/assets/images
-          git commit -m "Add new Medium article to articles section"
+          git add src/data src/assets/images
+          git commit -m "Sync Medium articles and GitHub stats"
           git push
