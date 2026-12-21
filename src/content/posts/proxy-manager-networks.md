@@ -14,7 +14,7 @@ Each one has a different failure mode, and I found all three the hard way.
 
 The core decision was splitting the proxy logic from the Wails app entirely. pkg/proxycore has zero dependency on Wails — it's the pool, the SSRF guard, the encrypted store, the client. Two binaries sit on top of it: the desktop app (app.go, tray.go) and a standalone proxy0x-mcp.exe that speaks MCP over stdio to Claude Desktop.
 
-```
+```text
 pkg/proxycore (pool, SSRF guard, encrypted store)
        │
        ├── Wails app (main.go, app.go) ── Windows registry (system proxy)
@@ -36,7 +36,7 @@ That invisibility had a second consequence I didn’t see coming: Stop() on the 
 
 The SSRF guard blocks requests to RFC1918 ranges, loopback, link-local addresses, and the usual cloud metadata targets — 169.254.169.254, 169.254.170.2, 100.100.100.200, fd00:ec2::254. The first version looked solid. It also had this shape:
 
-```
+```go
 if err == nil {
     // validate resolved IPs against the blocklist
 }

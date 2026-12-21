@@ -18,7 +18,7 @@ The core design decision was treating the AI agent as an **external operator**�
 
 Here’s what that means in practice:
 
-```
+```text
 Claude Code / Codex
        │
        │  MCP (stdio)
@@ -57,7 +57,7 @@ The current gate requires:
 
 The finding state machine looks like this:
 
-```
+```text
 candidate → evidence_review → validated (3 repros + hash)
                             → rejected (gate failed)
 ```
@@ -72,12 +72,12 @@ One thing I learned early: don’t put methodology in the system prompt. It beco
 
 Instead, the backend serves a **skill catalog** — 100+ versioned methodology entries, each tagged by stage and tool. Before each task, the agent calls:
 
-```
+```js
 khaos_list_skills(stage="active_testing")
 → [recon-passive, sqli-detection, idor-hunt, ...]
 ```
 
-```
+```js
 khaos_get_skill("idor-hunt")
 → { instructions: "...", suggested_tools: ["nuclei", "ffuf"] }
 ```
@@ -90,12 +90,12 @@ This separates “what good methodology looks like” from “what you’re allo
 
 The setup is a one-command install:
 
-```
+```bash
 # Linux / macOS
 curl -fsSL https://raw.githubusercontent.com/henriqqw/KhaosMCP-Pentester-Agent/main/install.sh | bash
 ```
 
-```
+```powershell
 # Windows
 irm https://raw.githubusercontent.com/henriqqw/KhaosMCP-Pentester-Agent/main/install.ps1 | iex
 ```
@@ -108,17 +108,17 @@ After that, restart Claude Code and the khaos\_\* tools appear automatically.
 
 Here’s what an actual recon task looks like from the agent’s perspective:
 
-```
+```js
 1. khaos_claim_codex_task(stage="recon")
    → task_id, suggested_skills: ["recon-passive", "js-analysis"]
 ```
 
-```
+```js
 2. khaos_pin_skill("js-analysis")
    → instructions loaded
 ```
 
-```
+```js
 3. khaos_run_catalog_action(
      tool_id: "nuclei",
      args: { templates: ["exposures/tokens"], target: "https://target.com" }
@@ -126,21 +126,21 @@ Here’s what an actual recon task looks like from the agent’s perspective:
    → action proposed, requires decision
 ```
 
-```
+```js
 4. khaos_run_catalog_action(action_id: "...", decision: "approved")
    → executing, poll_interval_seconds: 15
 ```
 
-```
+```js
 5. khaos_assessment_events(since: ...)
    → nuclei results streaming in
 ```
 
-```
+```js
 6. khaos_note_set("Found AWS key in /static/app.js line 847")
 ```
 
-```
+```js
 7. khaos_complete_codex_task(status: "completed")
 ```
 

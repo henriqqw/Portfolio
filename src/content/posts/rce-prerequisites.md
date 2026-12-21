@@ -22,7 +22,7 @@ nginx2root dropped yesterday. PHP’s php2shell (CVE-2026–109618 and CVE-2026�
 
 **CVE-2026–123007 (nginx integer underflow):**
 
-```
+```text
 nginx 1.9.5 to 1.31.8
 HTTP/2 enabled (http2 on listener)
 AVX512F + AVX512VL on the server CPU
@@ -33,7 +33,7 @@ Worker with under 16 active concurrent clients
 
 **CVE-2026–109618 (PHP OOM corruption, php2shell):**
 
-```
+```text
 PHP 8.2.x before 8.2.35 / 8.3.x before 8.3.36 / 8.4.x before 8.4.27 / 8.5.x before 8.5.12
 session.upload_progress.enabled=On (factory default, present everywhere)
 Apache mod_php for confirmed pre-auth RCE (PHP-FPM takes a harder path)
@@ -43,7 +43,7 @@ x86: ASLR must be off for reliable RCE / ARM64: no such constraint
 
 **CVE-2026–109619 (PHP stale global state UAF, php2shell companion):**
 
-```
+```text
 Same PHP version range as -109618
 Attacker's requests must land on the same worker process
 session.upload_progress.enabled=On or fatal_error_backtraces=On

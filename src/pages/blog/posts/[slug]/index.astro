@@ -16,14 +16,26 @@ const next = posts[index - 1];
 
 // Full text from src/content/posts/<slug>.md; posts without one show only the summary
 const entry = await getEntry('posts', postSlug(article));
-const { Content } = entry ? await render(entry) : { Content: null };
+const { Content, headings } = entry ? await render(entry) : { Content: null, headings: [] };
+
+// Table of contents: h2 sections numbered, h3 nested under them
+const tocItems = [];
+let section = 0;
+for (const heading of headings) {
+  if (heading.depth === 2) tocItems.push({ ...heading, label: String(++section).padStart(2, '0') });
+  else if (heading.depth === 3 && section > 0) tocItems.push({ ...heading, label: '·' });
+}
+const sectionCount = section;
+const hasToc = sectionCount >= 2;
 ---
 
 <BlogLayout title={article.title} description={article.desc.pt} current="posts" image={article.image.src} type="article">
+  <div class:list={['post-layout', { 'has-toc': hasToc }]}>
+  <div class="post-intro" id="post-top">
   <a class="blog-back-link" href="/blog/">todos os artigos</a>
   <div class="blog-breadcrumb"><a href="/blog/">blog</a><span>/</span><span>artigo</span></div>
   <header class="blog-post-header">
-    <h1 class="blog-page-title">{article.title}</h1>
+    <h1 class="blog-page-title post-title" style={`--title-chars: ${article.title.length}`}>{article.title}</h1>
     <div class="blog-post-meta">
       <span>publicado:</span>
       <time datetime={article.date}>{formatDate(article.date, 'pt')}</time>
@@ -42,11 +54,45 @@ const { Content } = entry ? await render(entry) : { Content: null };
     height={article.image.height}
   />
   <p class="article-summary">{article.desc.pt}</p>
+  </div>
+  {hasToc && (
+    <nav class="post-toc" aria-label="Índice do artigo" data-toc>
+      <details class="post-toc-box" data-toc-box>
+        <summary class="post-toc-summary">
+          <span class="post-toc-kicker">// índice</span>
+          <span class="post-toc-current" data-toc-current>{tocItems[0].text}</span>
+          <span class="post-toc-count"><b data-toc-count>01</b>/{String(sectionCount).padStart(2, '0')}</span>
+          <span class="post-toc-chevron" aria-hidden="true"></span>
+        </summary>
+        <ol class="post-toc-list">
+          {tocItems.map((item) => (
+            <li class:list={['post-toc-item', `depth-${item.depth}`]}>
+              <a href={`#${item.slug}`} data-toc-link data-section={item.depth === 2 ? item.label : undefined}>
+                <span class="post-toc-num">{item.label}</span>
+                <span class="post-toc-text">{item.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="post-toc-foot">
+          <a href="#post-top">↑ topo</a>
+          <span><b data-toc-progress>0</b>% lido</span>
+        </div>
+      </details>
+      <div class="post-toc-bar" aria-hidden="true"><i data-toc-bar></i></div>
+    </nav>
+  )}
   <article class="blog-post-content" lang={article.lang || 'en'}>
     {Content ? <Content /> : <p class="blog-preparation">O texto completo deste artigo ainda não foi publicado aqui.</p>}
   </article>
+  </div>
   <nav class="blog-post-neighbor" aria-label="Artigos vizinhos">
     {previous ? <a href={`/blog/posts/${postSlug(previous)}/`}>← {previous.title}</a> : <span />}
     {next ? <a href={`/blog/posts/${postSlug(next)}/`}>{next.title} →</a> : <a href="/blog/tags/">todas as tags →</a>}
   </nav>
 </BlogLayout>
+
+<script>
+  import '../../../../js/post-toc.js';
+  import '../../../../js/code-blocks.js';
+</script>

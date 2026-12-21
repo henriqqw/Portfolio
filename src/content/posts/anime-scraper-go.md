@@ -27,7 +27,7 @@ The SQLite schema is shared between desktop and Android via a separate store.Ope
 
 The stack is Go + [Wails](https://wails.io) + React. Wails compiles the frontend into the binary — no Node runtime, no second process, no 150MB Electron bloat. The Windows installer is ~40MB bundled with MPV, FFmpeg, FFprobe, and WebView2.
 
-```
+```text
 React (TypeScript, Vite)
        │
        │  Wails bindings (generated, typed)
@@ -68,7 +68,7 @@ My first version surfaced all candidate streams and let the user pick. 30% of th
 
 The current pipeline works like this:
 
-```
+```text
 SearchExpanded: 4 providers × up to 8 alias queries in parallel
        │
        ▼
@@ -80,7 +80,7 @@ Preflight: pool of 6 concurrent E1 validations (max 2 per provider)
   └── no audio track → reject silently
 ```
 
-```
+```text
        │
        ▼
 Publish batch (all passed cards at once, never partial cards)
