@@ -1,12 +1,13 @@
-# Henrique Lanzoni — Full Stack Software Engineer
+# Henrique Lanzoni — Software Engineer
 
 > Portfolio de Henrique Lanzoni sobre engenharia de software, automação, segurança e projetos open source.
 
 ## Conteúdo
 
 - [Portfolio](https://henriquelanzoni.vercel.app/): Perfil profissional, projetos, certificações, stack, experiência e contato.
+- [Blog](https://henriquelanzoni.vercel.app/blog/): Artigos sobre software, automação e segurança.
+- [RSS](https://henriquelanzoni.vercel.app/feed.xml): Feed dos artigos.
 - [GitHub](https://github.com/henriqqw): Repositórios e projetos open source.
-- [Medium](https://henriqqw.medium.com): Artigos e writeups técnicos.
 - [LinkedIn](https://www.linkedin.com/in/henrique-lanzoni-ab0828371/): Perfil profissional.
 
 ## Contato

@@ -1,6 +1,6 @@
 /* ============================================================
    caosdev — GitHub stats on project cards
-   Rendered at build time by vite.config.js from
+   Rendered by the Astro ProjectStats component from
    src/data/github-stats.json (kept fresh by scripts/sync-github.mjs).
    Icons: Lucide (ISC), stroked so they sit with the mono type.
    ============================================================ */
@@ -45,12 +45,4 @@ export function renderRepoStats(repo, stats) {
   }).join('');
 
   return items ? '<div class="project-stats">' + items + '</div>' : '';
-}
-
-// Appends the stats row after the tag list of every card that has a data-github repo
-export function injectRepoStats(html, allStats) {
-  return html.replace(
-    /(<article class="project[^"]*"[^>]*data-github="https:\/\/github\.com\/([^"]+)"[^>]*>[\s\S]*?<\/ul>)/g,
-    function (card, _, repo) { return card + renderRepoStats(repo, allStats[repo]); }
-  );
 }

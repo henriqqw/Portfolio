@@ -1,0 +1,52 @@
+---
+import BlogLayout from '../../../../layouts/BlogLayout.astro';
+import BlogPostCard from '../../../../components/BlogPostCard.astro';
+import { formatDate, readLabel } from '../../../../js/articles.js';
+import { posts, postSlug, tagSlug } from '../../../../js/blog-data.js';
+import { getEntry, render } from 'astro:content';
+
+export function getStaticPaths() {
+  return posts.map((article) => ({ params: { slug: postSlug(article) }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const index = posts.findIndex((post) => postSlug(post) === postSlug(article));
+const previous = posts[index + 1];
+const next = posts[index - 1];
+
+// Full text from src/content/posts/<slug>.md; posts without one show only the summary
+const entry = await getEntry('posts', postSlug(article));
+const { Content } = entry ? await render(entry) : { Content: null };
+---
+
+<BlogLayout title={article.title} description={article.desc.pt} current="posts" image={article.image.src} type="article">
+  <a class="blog-back-link" href="/blog/">todos os artigos</a>
+  <div class="blog-breadcrumb"><a href="/blog/">blog</a><span>/</span><span>artigo</span></div>
+  <header class="blog-post-header">
+    <h1 class="blog-page-title">{article.title}</h1>
+    <div class="blog-post-meta">
+      <span>publicado:</span>
+      <time datetime={article.date}>{formatDate(article.date, 'pt')}</time>
+      <span>·</span>
+      <span>{readLabel(article.readMinutes, 'pt')}</span>
+    </div>
+    <ul class="blog-tags">
+      {article.tags.map((tag) => <li><a href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a></li>)}
+    </ul>
+  </header>
+  <img
+    class="blog-cover"
+    src={article.image.src}
+    alt={article.alt.pt}
+    width={article.image.width}
+    height={article.image.height}
+  />
+  <p class="article-summary">{article.desc.pt}</p>
+  <article class="blog-post-content" lang={article.lang || 'en'}>
+    {Content ? <Content /> : <p class="blog-preparation">O texto completo deste artigo ainda não foi publicado aqui.</p>}
+  </article>
+  <nav class="blog-post-neighbor" aria-label="Artigos vizinhos">
+    {previous ? <a href={`/blog/posts/${postSlug(previous)}/`}>← {previous.title}</a> : <span />}
+    {next ? <a href={`/blog/posts/${postSlug(next)}/`}>{next.title} →</a> : <a href="/blog/tags/">todas as tags →</a>}
+  </nav>
+</BlogLayout>

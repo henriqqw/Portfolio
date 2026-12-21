@@ -92,28 +92,27 @@
     sections.forEach(function (section) { sectionObserver.observe(section); });
   }
 
-  /* Defer the expensive WebGL/Three.js chunk until critical content is painted. */
-  var eyeHost = document.getElementById('asciiEye');
-  var desktopEye = window.matchMedia('(min-width: 901px)');
-  var eyeLoading = false;
-  if (eyeHost) {
-    var loadEye = function () {
-      if (!desktopEye.matches || eyeLoading || eyeHost.dataset.ready === 'true') return;
-      eyeLoading = true;
-      import('./ascii-eye.js').then(function (module) {
-        module.initAsciiEye(eyeHost);
+  /* Hero ASCII art: desktop only (the column is hidden below 901px), loaded after first paint. */
+  var artHost = document.getElementById('heroArt');
+  var desktopArt = window.matchMedia('(min-width: 901px)');
+  var artLoading = false;
+  if (artHost) {
+    var loadArt = function () {
+      if (!desktopArt.matches || artLoading || artHost.dataset.ready === 'true') return;
+      artLoading = true;
+      import('./hero-art.js').then(function (module) {
+        module.initHeroArt(artHost);
       }).catch(function () {
-        eyeLoading = false;
-        eyeHost.classList.add('eye-unavailable');
+        artLoading = false;
       });
     };
     window.addEventListener('load', function () {
-      if (desktopEye.matches) {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadEye, { timeout: 3000 });
-        else setTimeout(loadEye, 1200);
+      if (desktopArt.matches) {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadArt, { timeout: 3000 });
+        else setTimeout(loadArt, 1200);
       }
     }, { once: true });
-    if (desktopEye.addEventListener) desktopEye.addEventListener('change', loadEye);
+    if (desktopArt.addEventListener) desktopArt.addEventListener('change', loadArt);
   }
 
 
@@ -133,13 +132,16 @@
     }
   });
 
-  /* ——— "+ ver mais" / "− ver menos" toggle, shared by projects and articles ——— */
-  function updateMoreButton(button, expanded, needed) {
+  /* ——— "+ ver mais" / "− ver menos": reveals PAGE_SIZE more items per click;
+     once everything is visible the button collapses back to the first page ——— */
+  var PAGE_SIZE = 3;
+
+  function updateMoreButton(button, allVisible, needed) {
     if (!button) return;
     button.parentElement.hidden = !needed;
-    button.setAttribute('aria-expanded', String(expanded));
-    button.querySelector('[data-i18n="common.more"]').hidden = expanded;
-    button.querySelector('[data-i18n="common.less"]').hidden = !expanded;
+    button.setAttribute('aria-expanded', String(allVisible));
+    button.querySelector('[data-i18n="common.more"]').hidden = allVisible;
+    button.querySelector('[data-i18n="common.less"]').hidden = !allVisible;
   }
 
   // Collapsing pulls content out from above the button, so bring it back into view
@@ -147,34 +149,37 @@
     button.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
-  /* Only the first PROJECT_LIMIT matches show until "+ ver mais" is clicked */
-  var PROJECT_LIMIT = 6;
+  // Next visible count after a click: one more page, or back to the first page
+  function nextVisible(visible, total) {
+    return visible >= total ? PAGE_SIZE : visible + PAGE_SIZE;
+  }
+
+  /* ——— Projects: filter + paging ——— */
   var moreButton = document.getElementById('projectsMore');
   var selectedFilter = 'all';
-  var showAll = false;
+  var projectsVisible = PAGE_SIZE;
+  var projectsMatched = 0;
 
   function renderProjects() {
     var matched = 0;
 
     projects.forEach(function (project) {
-      var tags = project.dataset.tags || '';
+      // Whole-tag match, so a future "database" tag isn't caught by the "data" filter
+      var tags = (project.dataset.tags || '').split(/\s+/);
       var matches = selectedFilter === 'all' || tags.indexOf(selectedFilter) !== -1;
-      var shown = matches && (showAll || matched < PROJECT_LIMIT);
-      project.classList.toggle('hidden', !shown);
+      project.classList.toggle('hidden', !(matches && matched < projectsVisible));
       if (matches) matched++;
     });
 
-    if (emptyMessage) {
-      emptyMessage.hidden = matched > 0;
-    }
-
-    updateMoreButton(moreButton, showAll, matched > PROJECT_LIMIT);
+    projectsMatched = matched;
+    if (emptyMessage) emptyMessage.hidden = matched > 0;
+    updateMoreButton(moreButton, projectsVisible >= matched, matched > PAGE_SIZE);
   }
 
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       selectedFilter = btn.dataset.filter;
-      showAll = false;
+      projectsVisible = PAGE_SIZE;
 
       filters.forEach(function (f) {
         f.classList.toggle('active', f === btn);
@@ -186,34 +191,35 @@
 
   if (moreButton) {
     moreButton.addEventListener('click', function () {
-      showAll = !showAll;
+      var collapsing = projectsVisible >= projectsMatched;
+      projectsVisible = nextVisible(projectsVisible, projectsMatched);
       renderProjects();
-      if (!showAll) keepInView(moreButton);
+      if (collapsing) keepInView(moreButton);
     });
   }
 
   renderProjects();
 
 
-  /* ——— Articles — same toggle pattern, no filters ——— */
-  var ARTICLE_LIMIT = 2;
+  /* ——— Articles: same paging, no filters ——— */
   var articles = document.querySelectorAll('.article-card');
   var articlesMore = document.getElementById('articlesMore');
-  var showAllArticles = false;
+  var articlesVisible = PAGE_SIZE;
 
   function renderArticles() {
     articles.forEach(function (article, i) {
-      article.classList.toggle('hidden', !showAllArticles && i >= ARTICLE_LIMIT);
+      article.classList.toggle('hidden', i >= articlesVisible);
     });
 
-    updateMoreButton(articlesMore, showAllArticles, articles.length > ARTICLE_LIMIT);
+    updateMoreButton(articlesMore, articlesVisible >= articles.length, articles.length > PAGE_SIZE);
   }
 
   if (articlesMore) {
     articlesMore.addEventListener('click', function () {
-      showAllArticles = !showAllArticles;
+      var collapsing = articlesVisible >= articles.length;
+      articlesVisible = nextVisible(articlesVisible, articles.length);
       renderArticles();
-      if (!showAllArticles) keepInView(articlesMore);
+      if (collapsing) keepInView(articlesMore);
     });
   }
 

@@ -2,27 +2,25 @@
   "name": "portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio — caosdev",
+  "type": "module",
+  "description": "Portfolio and local article site for Henrique Lanzoni",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "sync:medium": "node scripts/sync-medium.mjs",
-    "sync:github": "node scripts/sync-github.mjs"
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "sync:github": "node scripts/sync-github.mjs",
+    "build:logo": "node scripts/build-logo.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/henriqqw/Portfolio.git"
   },
   "devDependencies": {
-    "sharp": "^0.35.5",
-    "vite": "^7.3.1"
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.5.2"
   },
   "dependencies": {
-    "@fontsource-variable/doto": "^5.3.0",
-    "@fontsource-variable/space-grotesk": "^5.3.0",
-    "@fontsource/dm-mono": "^5.3.0",
-    "@fontsource/geist-mono": "^5.3.0",
-    "three": "^0.160.0"
+    "@fontsource/departure-mono": "^5.2.2",
+    "@fontsource/geist-mono": "^5.3.0"
   }
 }

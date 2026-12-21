@@ -10,18 +10,18 @@ import articles from '../data/articles.json';
 import { articleDict } from './articles.js';
 
 var DICT = {
-  'nav.about':        { pt: 'SOBRE',    en: 'ABOUT' },
-  'nav.projects':      { pt: 'PROJETOS', en: 'PROJECTS' },
-  'nav.security':      { pt: 'SECURITY', en: 'SECURITY' },
-  'nav.articles':      { pt: 'ARTIGOS',  en: 'ARTICLES' },
-  'nav.stack':         { pt: 'STACK',    en: 'STACK' },
-  'nav.journey':       { pt: 'JORNADA',  en: 'JOURNEY' },
-  'nav.contact':       { pt: 'CONTATO',  en: 'CONTACT' },
+  'nav.home':          { pt: 'início', en: 'home' },
+  'nav.about':         { pt: 'sobre', en: 'about' },
+  'nav.projects':      { pt: 'projetos', en: 'projects' },
+  'nav.security':      { pt: 'security', en: 'security' },
+  'nav.blog':          { pt: 'blog', en: 'blog' },
+  'nav.contact':       { pt: 'contato', en: 'contact' },
   'nav.toggleAria':    { pt: 'Abrir menu', en: 'Open menu' },
   'nav.langAria':      { pt: 'Idioma', en: 'Language' },
   'float.top':         { pt: 'Voltar ao topo', en: 'Back to top' },
   'common.more':       { pt: '+ ver mais', en: '+ see more' },
   'common.less':       { pt: '− ver menos', en: '− see less' },
+  'common.skip':       { pt: 'Pular para o conteúdo', en: 'Skip to content' },
   'float.contact':     { pt: 'Ir para contato', en: 'Go to contact' },
 
   'hero.kicker': { pt: '// SOFTWARE · AUTOMAÇÃO · SECURITY', en: '// SOFTWARE · AUTOMATION · SECURITY' },
@@ -31,14 +31,13 @@ var DICT = {
   },
   'hero.ctaProjects': { pt: 'ver projetos', en: 'view projects' },
   'hero.ctaContact':  { pt: 'contato', en: 'get in touch' },
-  'hero.terminalAria': { pt: 'Resumo do perfil em um terminal', en: 'Profile summary in a terminal' },
 
   'win.minimize': { pt: 'Minimizar', en: 'Minimize' },
   'win.maximize': { pt: 'Ampliar', en: 'Maximize' },
   'win.close':    { pt: 'Fechar', en: 'Close' },
 
   'about.kicker': { pt: '// 01. SOBRE', en: '// 01. ABOUT' },
-  'about.title':  { pt: 'Engenharia de software<br>com foco em resultado.', en: 'Software engineering<br>focused on results.' },
+  'about.title':  { pt: 'Engenharia de software<br><em>com foco em resultado.</em>', en: 'Software engineering<br><em>focused on results.</em>' },
   'about.intro': {
     pt: 'Engenheiro de Software Full Stack com experiência no desenvolvimento de soluções completas para e-commerce, logística, analytics e automação de processos. Meu foco é unir backend robusto (Clean Architecture & SOLID), integrações de IA/LLMs e práticas de desenvolvimento seguro.',
     en: 'Full Stack Software Engineer with experience building complete solutions for e-commerce, logistics, analytics, and process automation. My focus is combining a solid backend (Clean Architecture & SOLID), AI/LLM integrations, and secure development practices.'
@@ -47,6 +46,13 @@ var DICT = {
     pt: 'Experiência na construção de microsserviços, web scraping avançado, infraestrutura self-hosted em Linux/Docker e pipelines de dados first-party.',
     en: 'Experienced in building microservices, advanced web scraping, self-hosted Linux/Docker infrastructure, and first-party data pipelines.'
   },
+  'about.factFocus':      { pt: 'foco', en: 'focus' },
+  'about.factFocusValue': { pt: 'Backend, automação e segurança', en: 'Backend, automation and security' },
+  'about.factArch':       { pt: 'arquitetura', en: 'architecture' },
+  'about.factInfra':      { pt: 'infra', en: 'infra' },
+  'about.factInfraValue': { pt: 'Linux, Docker e self-hosted', en: 'Linux, Docker and self-hosted' },
+  'about.factData':       { pt: 'dados', en: 'data' },
+  'about.factDataValue':  { pt: 'Pipelines first-party e analytics', en: 'First-party pipelines and analytics' },
   'about.statusCurrent': { pt: 'status atual', en: 'current status' },
   'about.groupLangWeb': { pt: 'Linguagens & Web', en: 'Languages & Web' },
   'about.groupDb':      { pt: 'Banco de Dados', en: 'Database' },
@@ -110,14 +116,14 @@ var DICT = {
   'proj.ego.alt':      { pt: 'Site Ego Criativo', en: 'Ego Criativo website' },
   'proj.ego.category': { pt: '06 / WEB', en: '06 / WEB' },
   'proj.ego.desc': {
-    pt: 'Landing page institucional da Ego Criativo, agencia de publicidade, tecnologia e eventos. Site estatico em Astro + Tailwind v4, com deploy continuo na Vercel.',
+    pt: 'Landing page institucional da Ego Criativo, agência de publicidade, tecnologia e eventos. Site estático em Astro + Tailwind v4, com deploy contínuo na Vercel.',
     en: 'Institutional landing page for Ego Criativo, an advertising, technology, and events agency. Static site built with Astro + Tailwind v4, with continuous deployment on Vercel.'
   },
 
   'proj.axion.alt':      { pt: 'Tela do Axion', en: 'Axion screenshot' },
   'proj.axion.category': { pt: '08 / PRODUTO', en: '08 / PRODUCT' },
   'proj.axion.desc': {
-    pt: 'Base de conhecimento local-first: edicao rica, canvas e dados persistidos como Markdown no disco.',
+    pt: 'Base de conhecimento local-first: edição rica, canvas e dados persistidos como Markdown no disco.',
     en: 'Local-first knowledge base: rich editing, canvas, and data persisted as Markdown on disk.'
   },
 
@@ -150,7 +156,7 @@ var DICT = {
   },
 
   'lab.kicker': { pt: '// 03. SECURITY LAB & CERTIFICAÇÕES', en: '// 03. SECURITY LAB & CERTIFICATIONS' },
-  'lab.title':  { pt: 'Segurança é parte<br>da construção.', en: 'Security is part<br>of the build.' },
+  'lab.title':  { pt: 'Segurança desde<br><em>a primeira linha.</em>', en: 'Security from<br><em>the very first line.</em>' },
   'lab.description': {
     pt: 'Pratico desenvolvimento seguro, hardening de servidores e análise ofensiva. Certificações verificáveis em Pentesting, Cibersegurança e Python para OffSec.',
     en: 'I practice secure development, server hardening, and offensive analysis. Verifiable certifications in Pentesting, Cybersecurity, and Python for OffSec.'
@@ -160,10 +166,10 @@ var DICT = {
   'articles.kicker': { pt: '// 04. ARTIGOS', en: '// 04. ARTICLES' },
   'articles.title':  { pt: 'O que estou<br><em>escrevendo.</em>', en: "What I'm<br><em>writing about.</em>" },
   'articles.description': {
-    pt: 'Writeups técnicos sobre o que construo e estudo, publicados no Medium.',
-    en: 'Technical writeups about what I build and study, published on Medium.'
+    pt: 'Artigos sobre software, automação e segurança, publicados aqui e disponíveis por RSS.',
+    en: 'Articles about software, automation, and security, published here and available via RSS.'
   },
-  'articles.read': { pt: 'ler no medium ↗', en: 'read on medium ↗' },
+  'articles.read': { pt: 'ler artigo ↗', en: 'read article ↗' },
 
   'stack.kicker': { pt: '// 05. STACK', en: '// 05. STACK' },
   'stack.title':  { pt: 'Tecnologias para<br><em>soluções de impacto.</em>', en: 'Technologies for<br><em>impactful solutions.</em>' },
@@ -171,13 +177,13 @@ var DICT = {
   'stack.llmRag':    { pt: 'Agentes LLM & RAG', en: 'LLM Agents & RAG' },
 
   'journey.kicker': { pt: '// 06. JORNADA', en: '// 06. JOURNEY' },
-  'journey.title':  { pt: 'Experiência e<br>evolução contínua.', en: 'Experience and<br>continuous growth.' },
+  'journey.title':  { pt: 'Experiência e<br><em>evolução contínua.</em>', en: 'Experience and<br><em>continuous growth.</em>' },
   'journey.job1.title': { pt: 'Engenheiro de Software — Coutinho Companhia', en: 'Software Engineer — Coutinho Companhia' },
   'journey.job1.desc': {
     pt: 'Desenvolvimento de aplicações web, sistemas de automação escaláveis, integrações com marketplaces (Mercado Livre, Amazon), agentes de IA e gestão de infraestrutura Linux/Docker em produção.',
     en: 'Development of web applications, scalable automation systems, marketplace integrations (Mercado Livre, Amazon), AI agents, and production Linux/Docker infrastructure management.'
   },
-  'journey.job2.title': { pt: 'Certificacoes & OffSec', en: 'Certifications & OffSec' },
+  'journey.job2.title': { pt: 'Certificações & OffSec', en: 'Certifications & OffSec' },
   'journey.job2.desc': {
     pt: 'Especialização em desenvolvimento seguro, Pentest e Cibersegurança com certificações Solyd, Desec, IBM e Red Team Leaders.',
     en: 'Specialization in secure development, Pentesting, and Cybersecurity with certifications from Solyd, Desec, IBM, and Red Team Leaders.'
@@ -211,8 +217,17 @@ Object.assign(DICT, articleDict(articles));
   var ATTRS = ['aria-label', 'title', 'alt', 'content'];
   var STORAGE_KEY = 'lang';
 
+  // Storage can throw (privacy modes, blocked cookies); translation must still run
+  function readSaved() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+
+  function saveLang(lang) {
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* not persisted */ }
+  }
+
   function getInitialLang() {
-    var saved = localStorage.getItem(STORAGE_KEY);
+    var saved = readSaved();
     if (saved === 'pt' || saved === 'en') return saved;
     return (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'pt';
   }
@@ -238,7 +253,7 @@ Object.assign(DICT, articleDict(articles));
       btn.setAttribute('aria-pressed', String(active));
     });
 
-    localStorage.setItem(STORAGE_KEY, lang);
+    saveLang(lang);
   }
 
   var currentLang = getInitialLang();

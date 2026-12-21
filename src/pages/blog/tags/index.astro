@@ -1,0 +1,21 @@
+---
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import { allTags } from '../../../js/blog-data.js';
+
+const tags = allTags();
+---
+
+<BlogLayout title="Tags" current="tags">
+  <a class="blog-back-link" href="/blog/">todos os artigos</a>
+  <div class="blog-breadcrumb"><a href="/blog/">blog</a><span>/</span><span>tags</span></div>
+  <h1 class="blog-page-title">tags<span>_</span></h1>
+  <div class="blog-tags-grid">
+    {tags.map((tag) => (
+      <a class="blog-tag-row" href={`/blog/tags/${tag.slug}/`}>
+        <strong>#{tag.name}</strong>
+        <span class="blog-tag-rule" aria-hidden="true"></span>
+        <span class="blog-tag-count">{String(tag.count).padStart(2, '0')}</span>
+      </a>
+    ))}
+  </div>
+</BlogLayout>

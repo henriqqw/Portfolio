@@ -12,3 +12,9 @@
 
 # Windows artifacts
 *Zone.Identifier
+
+# Astro generated types
+/.astro
+
+# Local Claude Code session files
+/.claude

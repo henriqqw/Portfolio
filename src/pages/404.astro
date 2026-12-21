@@ -1,0 +1,14 @@
+---
+import BlogLayout from '../layouts/BlogLayout.astro';
+---
+
+<BlogLayout title="404" description="Página não encontrada.">
+  <div class="blog-breadcrumb"><a href="/">início</a><span>/</span><span>404</span></div>
+  <h1 class="blog-page-title">404<span>_</span></h1>
+  <p class="blog-prompt">henrique@dev:~$ cd ./essa-pagina<br />bash: cd: no such file or directory</p>
+  <nav class="blog-filters" aria-label="Para onde ir">
+    <a href="/">portfolio</a>
+    <a href="/blog/">blog</a>
+    <a href="/blog/tags/">tags</a>
+  </nav>
+</BlogLayout>

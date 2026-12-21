@@ -1,0 +1,22 @@
+---
+import BlogLayout from '../../../../layouts/BlogLayout.astro';
+import BlogPostCard from '../../../../components/BlogPostCard.astro';
+import { allTags, posts, tagSlug } from '../../../../js/blog-data.js';
+
+export function getStaticPaths() {
+  return allTags().map((tag) => ({ params: { tag: tag.slug } }));
+}
+
+const tag = allTags().find((item) => item.slug === Astro.params.tag);
+const taggedPosts = posts.filter((post) => post.tags.some((name) => tagSlug(name) === Astro.params.tag));
+---
+
+<BlogLayout title={`#${tag?.name ?? Astro.params.tag}`} current="tags">
+  <a class="blog-back-link" href="/blog/tags/">todas as tags</a>
+  <div class="blog-breadcrumb"><a href="/blog/">blog</a><span>/</span><a href="/blog/tags/">tags</a></div>
+  <h1 class="blog-page-title">#{tag?.name ?? Astro.params.tag}<span>_</span></h1>
+  <div class="blog-topline"><span>artigos marcados</span><span>{String(taggedPosts.length).padStart(2, '0')} artigos</span></div>
+  <section class="blog-post-list" aria-label={`Artigos com a tag ${tag?.name ?? Astro.params.tag}`}>
+    {taggedPosts.map((article) => <BlogPostCard article={article} />)}
+  </section>
+</BlogLayout>

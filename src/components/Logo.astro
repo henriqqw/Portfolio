@@ -1,0 +1,36 @@
+---
+import { pixelLogo } from '../js/pixel-logo.js';
+
+interface Props {
+  parts?: { text: string; tone?: 'base' | 'accent' }[];
+  height?: number;   // rendered height in px; width follows the aspect ratio
+  label?: string;
+  class?: string;
+}
+
+const {
+  parts = [{ text: 'HENRIQUE', tone: 'base' }, { text: 'LANZONI', tone: 'accent' }],
+  height = 22,
+  label = 'Henrique Lanzoni',
+  class: className
+} = Astro.props;
+
+const logo = pixelLogo(parts);
+const width = Math.round((logo.width / logo.height) * height);
+const offset = `translate(${logo.shadow} ${logo.shadow})`;
+---
+
+<svg
+  class:list={['pixel-logo', className]}
+  viewBox={`0 0 ${logo.width} ${logo.height}`}
+  width={width}
+  height={height}
+  style={`width: ${width / 16}rem; max-width: 100%; height: auto`}
+  role="img"
+  aria-label={label}
+  shape-rendering="crispEdges"
+>
+  <title>{label}</title>
+  {logo.layers.map((layer) => <path class={`pixel-logo-${layer.tone}-shadow`} transform={offset} d={layer.d} />)}
+  {logo.layers.map((layer) => <path class={`pixel-logo-${layer.tone}`} d={layer.d} />)}
+</svg>

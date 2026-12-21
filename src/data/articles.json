@@ -1,13 +1,13 @@
 [
   {
     "id": "bugbounty",
-    "mediumId": "3f394786a247",
+    "slug": "bug-bounty-ai-agent",
+    "kind": "WRITEUP",
     "pinned": true,
-    "url": "https://henriqqw.medium.com/how-i-built-an-ai-powered-bug-bounty-agent-that-actually-respects-scope-3f394786a247",
     "title": "How I Built an AI-Powered Bug Bounty Agent That Actually Respects Scope",
     "date": "2026-11-03",
     "readMinutes": 4,
-    "image": { "src": "/src/assets/images/article-bugbounty-agent-768.webp", "width": 768, "height": 384 },
+    "image": { "src": "/images/article-bugbounty-agent-768.webp", "width": 768, "height": 384 },
     "alt": {
       "pt": "Capa do artigo com o mascote do KhaosMCP",
       "en": "Article cover featuring the KhaosMCP mascot"
@@ -20,12 +20,12 @@
   },
   {
     "id": "goconcepts",
-    "mediumId": "13c0b6fb980e",
-    "url": "https://henriqqw.medium.com/the-two-concepts-that-changed-how-i-write-any-code-not-just-go-13c0b6fb980e",
+    "slug": "go-concepts-idempotency",
+    "kind": "ARTIGO",
     "title": "The Two Concepts That Changed How I Write Any Code, Not Just Go",
     "date": "2026-11-19",
     "readMinutes": 5,
-    "image": { "src": "/src/assets/images/article-go-concepts-768.webp", "width": 768, "height": 381 },
+    "image": { "src": "/images/article-go-concepts-768.webp", "width": 768, "height": 381 },
     "alt": {
       "pt": "Capa do artigo com o gopher do Go ao lado de um editor de código",
       "en": "Article cover with the Go gopher next to a code editor"
@@ -38,12 +38,12 @@
   },
   {
     "id": "rcechecklists",
-    "mediumId": "60a590ef01f5",
-    "url": "https://henriqqw.medium.com/rce-is-not-a-button-why-webs-most-alarming-cves-have-hidden-checklists-60a590ef01f5",
+    "slug": "rce-prerequisites",
+    "kind": "WRITEUP",
     "title": "RCE Is Not a Button: Why Web's Most Alarming CVEs Have Hidden Checklists",
     "date": "2026-11-19",
     "readMinutes": 5,
-    "image": { "src": "/src/assets/images/article-rce-checklists-768.webp", "width": 768, "height": 432 },
+    "image": { "src": "/images/article-rce-checklists-768.webp", "width": 768, "height": 432 },
     "alt": {
       "pt": "Capa do artigo com o logo do nginx",
       "en": "Article cover with the nginx logo"
@@ -56,12 +56,12 @@
   },
   {
     "id": "proxymanager",
-    "mediumId": "8f77a7f317b2",
-    "url": "https://henriqqw.medium.com/what-building-a-windows-proxy-manager-taught-me-about-networks-and-protocols-8f77a7f317b2",
+    "slug": "proxy-manager-networks",
+    "kind": "ARTIGO",
     "title": "What Building a Windows Proxy Manager Taught Me About Networks and Protocols",
     "date": "2026-11-06",
     "readMinutes": 5,
-    "image": { "src": "/src/assets/images/article-proxy-manager-768.webp", "width": 768, "height": 414 },
+    "image": { "src": "/images/article-proxy-manager-768.webp", "width": 768, "height": 414 },
     "alt": {
       "pt": "Capa do artigo com o logo do Proxy0x",
       "en": "Article cover with the Proxy0x logo"
@@ -74,12 +74,12 @@
   },
   {
     "id": "animescraper",
-    "mediumId": "b1af3c1bd0fd",
-    "url": "https://henriqqw.medium.com/how-i-rewrote-an-anime-scraper-in-go-and-shipped-it-as-one-file-b1af3c1bd0fd",
+    "slug": "anime-scraper-go",
+    "kind": "ARTIGO",
     "title": "How I Rewrote an Anime Scraper in Go and Shipped It as One File",
     "date": "2026-11-03",
     "readMinutes": 8,
-    "image": { "src": "/src/assets/images/article-anime-scraper-go-768.webp", "width": 768, "height": 414 },
+    "image": { "src": "/images/article-anime-scraper-go-768.webp", "width": 768, "height": 414 },
     "alt": {
       "pt": "Capa do artigo com a tela inicial do AnimeCaos",
       "en": "Article cover showing the AnimeCaos home screen"

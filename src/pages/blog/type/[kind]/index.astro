@@ -1,0 +1,23 @@
+---
+import BlogLayout from '../../../../layouts/BlogLayout.astro';
+import BlogPostCard from '../../../../components/BlogPostCard.astro';
+import { articleKind, posts } from '../../../../js/blog-data.js';
+
+export function getStaticPaths() {
+  return ['writeup', 'artigo'].map((kind) => ({ params: { kind } }));
+}
+
+const kind = Astro.params.kind;
+const label = kind === 'writeup' ? 'writeups' : 'artigos';
+const filtered = posts.filter((post) => articleKind(post).toLowerCase() === kind);
+---
+
+<BlogLayout title={label} current="posts">
+  <a class="blog-back-link" href="/blog/">todos os artigos</a>
+  <div class="blog-breadcrumb"><a href="/blog/">blog</a><span>/</span><span>{label}</span></div>
+  <h1 class="blog-page-title">{label}<span>_</span></h1>
+  <div class="blog-topline"><span>filtrar por tipo</span><span>{String(filtered.length).padStart(2, '0')} artigos</span></div>
+  <section class="blog-post-list" aria-label={label}>
+    {filtered.map((article) => <BlogPostCard article={article} />)}
+  </section>
+</BlogLayout>

@@ -1,0 +1,37 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import BlogPostCard from '../../components/BlogPostCard.astro';
+import { articleKind, posts } from '../../js/blog-data.js';
+
+const writeupCount = posts.filter((post) => articleKind(post) === 'WRITEUP').length;
+const articleCount = posts.length - writeupCount;
+---
+
+<BlogLayout title="Blog" current="posts" description="Artigos sobre software, automação e segurança por Henrique Lanzoni.">
+  <section class="blog-home-hero" aria-labelledby="blog-title">
+    <canvas id="blogHeroArt" class="blog-hero-canvas" aria-hidden="true"></canvas>
+    <div class="blog-hero-copy">
+      <p class="blog-prompt">henrique@dev:~/blog$ ls -lt</p>
+      <h1 id="blog-title">blog<span>_</span></h1>
+      <p>Artigos sobre software, automação e pesquisa de segurança.</p>
+    </div>
+  </section>
+  <div class="blog-topline">
+    <nav aria-label="Filtrar artigos">
+      <ul class="blog-filters">
+        <li><a class="active" href="/blog/">todos</a></li>
+        <li><a href="/blog/type/writeup/">writeups {String(writeupCount).padStart(2, '0')}</a></li>
+        <li><a href="/blog/type/artigo/">artigos {String(articleCount).padStart(2, '0')}</a></li>
+        <li><a href="/blog/tags/">tags</a></li>
+      </ul>
+    </nav>
+    <span>{String(posts.length).padStart(2, '0')} artigos</span>
+  </div>
+  <section class="blog-post-list" aria-label="Artigos">
+    {posts.map((article) => <BlogPostCard article={article} />)}
+  </section>
+</BlogLayout>
+
+<script>
+  import '../../js/blog-hero.js';
+</script>

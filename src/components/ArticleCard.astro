@@ -1,0 +1,28 @@
+---
+import { formatDate, readLabel } from '../js/articles.js';
+
+const { article } = Astro.props;
+const date = formatDate(article.date, 'pt');
+const minutes = readLabel(article.readMinutes, 'pt');
+---
+
+<a class="article-card reveal" href={`/blog/posts/${article.slug || article.id}/`}>
+  <img
+    src={article.image.src}
+    alt={article.alt.pt}
+    data-i18n-alt={`art.${article.id}.alt`}
+    width={article.image.width}
+    height={article.image.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <div>
+    <header>
+      <small><time datetime={article.date} data-i18n={`art.${article.id}.date`}>{date}</time> · <span data-i18n={`art.${article.id}.read`}>{minutes}</span></small>
+      <span class="article-link" data-i18n="articles.read">ler artigo ↗</span>
+    </header>
+    <h3>{article.title}</h3>
+    <p data-i18n={`art.${article.id}.desc`}>{article.desc.pt}</p>
+    <ul>{article.tags.map((tag) => <li>{tag}</li>)}</ul>
+  </div>
+</a>

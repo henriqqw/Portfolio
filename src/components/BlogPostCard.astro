@@ -1,0 +1,32 @@
+---
+import { formatDate, readLabel } from '../js/articles.js';
+import { articleKind, postSlug, tagSlug } from '../js/blog-data.js';
+
+const { article } = Astro.props;
+---
+
+<article class="blog-post-card">
+  <a class="blog-post-image" href={`/blog/posts/${postSlug(article)}/`} aria-label={`Abrir artigo: ${article.title}`}>
+    <img
+      class="blog-post-thumb"
+      src={article.image.src}
+      alt={article.alt.pt}
+      width={article.image.width}
+      height={article.image.height}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <div>
+    <div class="blog-post-meta">
+      <time datetime={article.date}>{formatDate(article.date, 'pt')}</time>
+      <span class="blog-post-kind">{articleKind(article)}</span>
+      <span>{readLabel(article.readMinutes, 'pt')}</span>
+    </div>
+    <h2><a class="blog-title-link" href={`/blog/posts/${postSlug(article)}/`}>{article.title}</a></h2>
+    <p>{article.desc.pt}</p>
+    <ul class="blog-tags">
+      {article.tags.map((tag) => <li><a href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a></li>)}
+    </ul>
+  </div>
+</article>

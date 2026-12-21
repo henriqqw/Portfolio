@@ -1,0 +1,56 @@
+---
+import '../styles/main.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Portfolio de Henrique Lanzoni — software, automação e pesquisa de segurança.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050506" />
+    <meta name="author" content="Henrique Lanzoni" />
+    <meta name="description" content={description} data-i18n-content="meta.description" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="alternate" type="application/rss+xml" title="Henrique Lanzoni — Artigos" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon_32px.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon/favicon_64px.png" />
+    <link rel="apple-touch-icon" href="/favicon/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} data-i18n-content="meta.description" />
+    <meta property="og:site_name" content="Henrique Lanzoni" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={new URL('/favicon/og-image.png', Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} data-i18n-content="meta.description" />
+    <meta name="twitter:image" content={new URL('/favicon/og-image.png', Astro.site)} />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../js/analytics.js';
+      import '../js/i18n.js';
+      import '../js/app.js';
+      import '../js/theme.js';
+    </script>
+  </body>
+</html>

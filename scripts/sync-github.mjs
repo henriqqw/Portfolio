@@ -1,7 +1,7 @@
 /* ============================================================
    caosdev — GitHub stats sync
    Collects stars, forks and contributors for every project card
-   (its data-github attribute in index.html) into
+   (its data-github attribute in src/pages/index.astro) into
    src/data/github-stats.json. The file only changes when a number
    does, so the scheduled workflow commits nothing otherwise.
    `npm run sync:github` runs it locally; set GITHUB_TOKEN to
@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const INDEX_FILE = fileURLToPath(new URL('../index.html', import.meta.url));
+const INDEX_FILE = fileURLToPath(new URL('../src/pages/index.astro', import.meta.url));
 const STATS_FILE = fileURLToPath(new URL('../src/data/github-stats.json', import.meta.url));
 
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-github-sync' };

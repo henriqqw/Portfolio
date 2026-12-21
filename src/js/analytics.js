@@ -70,8 +70,9 @@
     // 2. Navigation clicks
     document.querySelectorAll('.navlinks a').forEach(function (link) {
       link.addEventListener('click', function () {
+        // The i18n key is the same in PT and EN, so one link is one metric
         track('nav_click', {
-          label: link.textContent.trim(),
+          label: link.getAttribute('data-i18n') || link.textContent.trim(),
           href: link.getAttribute('href')
         });
       });

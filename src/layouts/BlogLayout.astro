@@ -1,0 +1,89 @@
+---
+import '../styles/main.css';
+import '../styles/blog.css';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'posts' | 'tags';
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = 'Artigos e notas de Henrique Lanzoni sobre software, automação e segurança.',
+  current,
+  image = '/favicon/og-image.png',
+  type = 'website'
+} = Astro.props;
+const pageTitle = `${title} | Henrique Lanzoni — blog`;
+const imageUrl = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050506" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Henrique Lanzoni" />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="alternate" type="application/rss+xml" title="Henrique Lanzoni — Artigos" href="/feed.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Henrique Lanzoni" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content={image.startsWith('/favicon/') ? 'summary' : 'summary_large_image'} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="blog-body">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <nav class="site-nav blog-nav" aria-label="Navegação do blog">
+      <a class="brand brand-logo" href="/blog/" aria-label="Blog de Henrique Lanzoni"><Logo height={18} class="logo-full" /><Logo parts={[{ text: 'H', tone: 'base' }, { text: 'L', tone: 'accent' }]} height={24} class="logo-mark" /><span class="brand-suffix">/blog</span></a>
+      <div class="navlinks">
+        <a href="/blog/" class:list={{ active: current === 'posts' }}>posts</a>
+        <a href="/blog/tags/" class:list={{ active: current === 'tags' }}>tags</a>
+        <a href="/feed.xml">rss</a>
+        <a class="blog-home-link" href="/">henrique.lanzoni ↗</a>
+        <span class="blog-language" aria-label="Idioma atual">PT-BR</span>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Usar tema claro" title="Usar tema claro">☼</button>
+      </div>
+    </nav>
+    <main id="conteudo" class="blog-main">
+      <slot />
+    </main>
+    <footer class="blog-footer">
+      <div>
+        <a class="blog-wordmark" href="/"><Logo parts={[{ text: 'HENRIQUE', tone: 'base' }]} height={36} label="Henrique" /></a>
+        <p>Henrique Lanzoni — software engineer</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="/">portfolio</a>
+        <a href="https://github.com/henriqqw" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/henrique-lanzoni-ab0828371/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+      <small>© {new Date().getFullYear()} henrique.lanzoni</small>
+    </footer>
+    <script>
+      import '../js/theme.js';
+    </script>
+  </body>
+</html>

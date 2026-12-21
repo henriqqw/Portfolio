@@ -1,0 +1,8 @@
+---
+import stats from '../data/github-stats.json';
+import { renderRepoStats } from '../js/github-stats.js';
+
+const { repo } = Astro.props;
+---
+
+<Fragment set:html={renderRepoStats(repo, stats[repo])} />
