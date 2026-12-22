@@ -67,8 +67,13 @@ function rgba(hex, a) {
 
 /**
  * scene: { pal: { dark: [...], light: [...] }, ramp?, center?(narrow), mask?, stars?, init?(g), draw(g, t, state, dt, env) }
- * options: { fontSize?(width), dimNarrow?, pointer? }
+ * options: { fontSize?(width), dimNarrow?, pointer?, intro? (default true), stars? (overrides scene.stars) }
  */
+
+// Entrance: cells resolve from the scene's center outward, flickering through
+// glyphs for a moment before they settle on the real character
+var INTRO_MS = 1700, INTRO_FRONT = 0.14, GLYPHS = '01<>/\\[]{}=+*#%?!';
+function easeOut(f) { return 1 - Math.pow(1 - f, 3); }
 export function mountAsciiScene(canvas, scene, options) {
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -78,6 +83,8 @@ export function mountAsciiScene(canvas, scene, options) {
   var theme = { pal: scene.pal.dark, bg: '#050506', dim: '#55555c', accent: '#ff7a45' };
   var env = { px: 0, py: 0, narrow: false };
   var visible = true, time = 6, last = 0;
+  // Starts on the first frame the canvas is actually on screen; null = waiting, -1 = done
+  var intro = { on: options.intro !== false, start: null, p: options.intro === false ? 1 : 0, at: null };
 
   function readTheme() {
     var light = document.documentElement.dataset.theme === 'light';
@@ -109,19 +116,43 @@ export function mountAsciiScene(canvas, scene, options) {
     card.g = g;
     card.s = scene.init ? scene.init(g) : {};
     card.stars = [];
-    if (scene.stars !== false) {
+    if (options.stars !== undefined ? options.stars : scene.stars !== false) {
       for (var i = 0, n = Math.round(g.n / 90); i < n; i++) {
         card.stars.push({ i: Math.floor(Math.random() * g.n), ph: Math.random() * TAU, sp: 0.4 + Math.random() * 1.6, accent: Math.random() < 0.08 });
       }
     }
+    // Arrival of each cell during the entrance: distance from the center plus a little noise
+    var at = new Float32Array(g.n), cy = H / 2, maxD = 0;
+    for (var c = 0; c < g.n; c++) {
+      var dx = ((c % W) + 0.5 - g.cx) * g.asp, dy = ((c / W) | 0) + 0.5 - cy;
+      at[c] = Math.hypot(dx, dy);
+      if (at[c] > maxD) maxD = at[c];
+    }
+    for (var c2 = 0; c2 < g.n; c2++) at[c2] = (at[c2] / (maxD || 1)) * 0.78 + hash(c2, 7, 3) * 0.22 - INTRO_FRONT;
+    intro.at = at;
     readTheme();
     step(0);
+  }
+
+  function applyIntro(g) {
+    var p = intro.p, at = intro.at, top = g.np - 1, calm = reduceMotion.matches;
+    for (var i = 0; i < g.n; i++) {
+      if (g.c[i] === ' ') continue;
+      var d = p - at[i];
+      if (d < 0) { g.c[i] = ' '; g.k[i] = 255; }
+      else if (d < INTRO_FRONT && !calm) {
+        // The front: a flicker of random glyphs in the brightest colour
+        g.c[i] = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        g.k[i] = top;
+      }
+    }
   }
 
   function step(dt) {
     if (!card.g) return;
     card.g.clear();
     scene.draw(card.g, time, card.s, dt, env);
+    if (intro.p < 1) applyIntro(card.g);
     paint();
   }
 
@@ -154,7 +185,7 @@ export function mountAsciiScene(canvas, scene, options) {
       if (g.k[st.i] !== 255) continue;
       var tw = 0.5 + 0.5 * Math.sin(time * st.sp + st.ph);
       if (tw < 0.25) continue;
-      ctx.globalAlpha = 0.3 + 0.6 * tw;
+      ctx.globalAlpha = (0.3 + 0.6 * tw) * clamp(intro.p * 1.6 - 0.6, 0, 1);
       ctx.fillStyle = st.accent ? theme.accent : theme.dim;
       ctx.fillText(tw > 0.9 ? '+' : '.', (st.i % W) * card.cw + card.ox, ((st.i / W) | 0) * card.ch + card.oy);
     }
@@ -164,7 +195,9 @@ export function mountAsciiScene(canvas, scene, options) {
   function frame(now) {
     requestAnimationFrame(frame);
     if (!visible || document.hidden) { last = now; return; }
+    if (intro.on && intro.start === null) { intro.start = now; intro.p = 0; }
     if (now - last < 33) return; // ~30 fps is plenty for ASCII
+    if (intro.on && intro.p < 1) intro.p = easeOut(Math.min(1, (now - intro.start) / INTRO_MS));
     var dt = Math.min(now - last, 100) / 1000;
     last = now;
     // Many Windows setups report reduced motion by default, so the scene keeps

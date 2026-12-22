@@ -12,7 +12,7 @@ export var blackHoleTop = {
     // Follows the pointer a little: the disk tilts toward it
     var inc = 0.9 - env.py * 0.08, skew = env.px * 0.06;
     // Scale so the disk's outer edge just fits the smaller side of the canvas
-    var rs = 0.34, r0 = 0.5, r1 = 1.9, half = Math.min(1, (g.W / 2) * g.asp / (g.H / 2)), z = r1 / ((window.innerWidth <= 900 ? 1.35 : 0.82) * half); // outer rim is faint: it may touch the edges, and on stacked (phone/tablet) layouts cross them
+    var rs = 0.34, r0 = 0.5, r1 = 1.9, half = Math.min(1, (g.W / 2) * g.asp / (g.H / 2)), z = r1 / ((window.innerWidth <= 900 ? 1.12 : 0.82) * half); // outer rim is faint: it may touch the edges, and on stacked (phone/tablet) layouts cross them
     for (var y = 0; y < g.H; y++) for (var x = 0; x < g.W; x++) {
       var u = g.nu(x) * z, v = g.nv(y) * z;
       var r = Math.hypot(u, v);
@@ -65,4 +65,8 @@ export var moonClouds = {
   }
 };
 
-
+// Nothing but the engine's twinkling starfield: the backdrop behind the hero and the menu
+export var starfield = {
+  pal: { dark: ['#000'], light: ['#000'] },
+  draw: function () {}
+};
