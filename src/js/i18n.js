@@ -173,8 +173,6 @@ var DICT = {
 
   'stack.kicker': { pt: '// 05. STACK', en: '// 05. STACK' },
   'stack.title':  { pt: 'Tecnologias para<br><em>soluções de impacto.</em>', en: 'Technologies for<br><em>impactful solutions.</em>' },
-  'stack.groupLang': { pt: 'linguagens', en: 'languages' },
-  'stack.llmRag':    { pt: 'Agentes LLM & RAG', en: 'LLM Agents & RAG' },
 
   'journey.kicker': { pt: '// 06. JORNADA', en: '// 06. JOURNEY' },
   'journey.title':  { pt: 'Experiência e<br><em>evolução contínua.</em>', en: 'Experience and<br><em>continuous growth.</em>' },

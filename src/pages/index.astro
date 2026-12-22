@@ -4,6 +4,7 @@ import ArticleCard from '../components/ArticleCard.astro';
 import ProjectStats from '../components/ProjectStats.astro';
 import Logo from '../components/Logo.astro';
 import articles from '../data/articles.json';
+import { STACK, BIOS_TEXT, text, iconSvg } from '../data/stack.js';
 ---
 
 <SiteLayout title="Henrique Lanzoni — Software Engineer">
@@ -595,27 +596,66 @@ status: <b>verified_5_certs_</b></code></pre>
         <h2 data-i18n="stack.title">Tecnologias para<br><em>soluções de impacto.</em></h2>
       </header>
 
-      <div class="stack reveal">
-        <div>
-          <h3 data-i18n="stack.groupLang">linguagens</h3>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Python</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Go</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>TypeScript / JS</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>HTML &amp; CSS</p>
+      <div class="bios reveal" data-bios>
+        <div class="bios-top">
+          <span class="bios-title">STACK SETUP UTILITY</span>
+          <span class="bios-ver">v2026.12</span>
         </div>
-        <div>
-          <h3>backend &amp; arch</h3>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>APIs REST &amp; Webhooks</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Clean Arch &amp; SOLID</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>PostgreSQL / SQLite</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg><span data-i18n="stack.llmRag">Agentes LLM &amp; RAG</span></p>
+
+        <div class="bios-tabs" role="tablist" aria-label={BIOS_TEXT.pt.tablist} data-bios-tablist>
+          {STACK.map((group, g) => (
+            <button type="button" class="bios-tab" role="tab" id={`bios-tab-${group.id}`} aria-controls={`bios-panel-${group.id}`} aria-selected={g === 0 ? 'true' : 'false'} tabindex={g === 0 ? 0 : -1} data-group={g}>
+              <span class="bios-tab-key">F{g + 1}</span>
+              <span class="bios-tab-label" data-bios-label={g}>{group.label.pt}</span>
+              <span class="bios-tab-count">{String(group.items.length).padStart(2, '0')}</span>
+            </button>
+          ))}
         </div>
-        <div>
-          <h3>infra &amp; devsec</h3>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>Docker &amp; Linux</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Nginx &amp; Self-Hosted</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>CI/CD &amp; GitHub Actions</p>
-          <p><svg class="stack-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Hardening &amp; OffSec</p>
+
+        <div class="bios-main">
+          <div class="bios-panes">
+            {STACK.map((group, g) => (
+              <div class="bios-pane" role="tabpanel" id={`bios-panel-${group.id}`} aria-labelledby={`bios-tab-${group.id}`} hidden={g !== 0}>
+                <p class="bios-pane-head" aria-hidden="true"><span>{group.id.toUpperCase()}.SYS</span><span>STATUS</span></p>
+                <ul class="bios-list" role="listbox" tabindex="0" aria-label={BIOS_TEXT.pt.list} aria-activedescendant={`bios-opt-${group.id}-0`} data-group={g}>
+                  {group.items.map((item, i) => (
+                    <li class="bios-opt" role="option" id={`bios-opt-${group.id}-${i}`} aria-selected={i === 0 ? 'true' : 'false'} data-index={i}>
+                      <span class="bios-cursor" aria-hidden="true">▶</span>
+                      <Fragment set:html={iconSvg(item.icon)} />
+                      <span class="bios-name" data-bios-name={`${g}-${i}`}>{text(item.name, 'pt')}</span>
+                      <span class="bios-leader" aria-hidden="true"></span>
+                      <span class="bios-state">[Enabled]</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <aside class="bios-help" aria-live="polite" data-bios-help>
+            <p class="bios-help-head">ITEM SPECIFIC HELP</p>
+            <div class="bios-help-id">
+              <span class="bios-help-icon" data-help-icon set:html={iconSvg(STACK[0].items[0].icon, 48)} />
+              <div>
+                <p class="bios-help-module" data-help-module>module 01 / 12</p>
+                <h3 class="bios-help-name" data-help-name>{text(STACK[0].items[0].name, 'pt')}</h3>
+              </div>
+            </div>
+            <p class="bios-help-desc" data-help-desc>{STACK[0].items[0].desc.pt}</p>
+            <dl class="bios-help-meta">
+              <div><dt data-help-label="use">{BIOS_TEXT.pt.use}</dt><dd data-help-use>{STACK[0].items[0].use.pt}</dd></div>
+              <div><dt data-help-label="projects">{BIOS_TEXT.pt.projects}</dt><dd><ul class="bios-chips" data-help-projects>{STACK[0].items[0].projects.map((p) => <li>{p}</li>)}</ul></dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="bios-foot">
+          <p class="bios-status" data-bios-status>{BIOS_TEXT.pt.detected(12, 3)}</p>
+          <div class="bios-keys">
+            <button type="button" class="bios-key" data-bios-key="tab"><kbd>←→</kbd><span data-key-label="tab">{BIOS_TEXT.pt.keys.tab}</span></button>
+            <button type="button" class="bios-key" data-bios-key="item"><kbd>↑↓</kbd><span data-key-label="item">{BIOS_TEXT.pt.keys.item}</span></button>
+            <a class="bios-key" href="#projects" data-bios-key="jump"><kbd>Enter</kbd><span data-key-label="jump">{BIOS_TEXT.pt.keys.jump}</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -728,9 +768,7 @@ status: <b>verified_5_certs_</b></code></pre>
     </a>
   </nav>
 
-  
-  
-  
-
+  <script>
+    import '../js/stack-bios.js';
+  </script>
 </SiteLayout>
-
