@@ -259,7 +259,7 @@ html[data-theme="light"] {
 
 /* Stack, timeline, contact */
 /* ---- Stack: BIOS setup screen ---- */
-.bios { --bios-sel: var(--red); border: 2px solid var(--red); background: var(--surface); font-family: var(--pixel); box-shadow: 0 0 0 1px color-mix(in srgb, var(--red) 18%, transparent), 0 1.5rem 4rem -2rem color-mix(in srgb, var(--red) 35%, transparent); }
+.bios { --bios-sel: var(--red); border: 2px solid var(--red); background: var(--surface); font-family: var(--pixel); }
 .bios-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 1rem; background: var(--red); color: #fff; font-size: 0.8125rem; letter-spacing: .08em; }
 .bios-ver { opacity: .8; font-size: 0.6875rem; }
 .bios-tabs { display: flex; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
