@@ -31,6 +31,7 @@ const hasToc = sectionCount >= 2;
 
 <BlogLayout title={article.title} description={article.desc.pt} current="posts" image={article.image.src} type="article">
   <div class:list={['post-layout', { 'has-toc': hasToc }]}>
+  <canvas id="postHeroArt" class="post-hero-art" aria-hidden="true"></canvas>
   <div class="post-intro" id="post-top">
   <a class="blog-back-link" href="/blog/">todos os artigos</a>
   <div class="blog-breadcrumb"><a href="/blog/">blog</a><span>/</span><span>artigo</span></div>
@@ -95,4 +96,5 @@ const hasToc = sectionCount >= 2;
 <script>
   import '../../../../js/post-toc.js';
   import '../../../../js/code-blocks.js';
+  import '../../../../js/post-hero.js';
 </script>

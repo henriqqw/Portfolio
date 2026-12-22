@@ -70,3 +70,43 @@ export var starfield = {
   pal: { dark: ['#000'], light: ['#000'] },
   draw: function () {}
 };
+
+// HEX·1 "Clássica": hex rain in columns at different depths; far columns fall slower and darker
+var HEXC = '0123456789ABCDEF';
+function newDrop(g, c, first) {
+  c.len = 5 + Math.random() * g.H * 0.7;
+  // The first drops are spread over the whole canvas, so the rain is already falling on load
+  c.y = first ? Math.random() * (g.H + c.len) : -Math.random() * 8;
+}
+export var hexRain = {
+  pal: {
+    dark: ['#2a0a0f', '#5a121c', '#a01826', '#ff2d3d', '#ff9a8a', '#fff0ea'],
+    // Light theme: the head of each column is the darkest ink
+    light: ['#ecd2cf', '#e0a6a8', '#cf6470', '#c4202f', '#8a1020', '#3a0610']
+  },
+  stars: false,
+  init: function (g) {
+    var d = [];
+    for (var x = 0; x < g.W; x++) {
+      var depth = hash(x, 9, 9), c = { depth: depth, sp: 4 + depth * 16 };
+      newDrop(g, c, true);
+      d.push(c);
+    }
+    return { d: d };
+  },
+  draw: function (g, t, s, dt) {
+    for (var x = 0; x < g.W; x++) {
+      var c = s.d[x];
+      c.y += c.sp * dt;
+      if (c.y - c.len > g.H) newDrop(g, c, false);
+      var hy = Math.floor(c.y), dim = c.depth < 0.35 ? 2 : c.depth < 0.7 ? 1 : 0;
+      for (var i = 0; i < c.len; i++) {
+        var y = hy - i;
+        if (y < 0 || y >= g.H) continue;
+        var f = 1 - i / c.len, k = i === 0 ? 5 : i < 2 ? 4 : f > 0.6 ? 3 : f > 0.3 ? 2 : 1;
+        var mut = i === 0 ? Math.floor(t * 20) : Math.floor(t * 2 + hash(x, y, 2) * 7);
+        g.set(x, y, HEXC[(hash(x, y, mut) * 16) | 0], Math.max(0, k - dim));
+      }
+    }
+  }
+};
