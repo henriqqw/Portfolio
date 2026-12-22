@@ -6,5 +6,5 @@ export function initHeroArt(host) {
   host.dataset.ready = 'true';
   var canvas = document.createElement('canvas');
   host.appendChild(canvas);
-  mountAsciiScene(canvas, blackHoleTop, { pointer: true, fontSize: function () { return 8; } });
+  mountAsciiScene(canvas, blackHoleTop, { pointer: true, fontSize: function (w) { return w < 420 ? 7 : 8; } });
 }

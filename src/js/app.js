@@ -92,13 +92,12 @@
     sections.forEach(function (section) { sectionObserver.observe(section); });
   }
 
-  /* Hero ASCII art: desktop only (the column is hidden below 901px), loaded after first paint. */
+  /* Hero ASCII art: every screen size, loaded after first paint. */
   var artHost = document.getElementById('heroArt');
-  var desktopArt = window.matchMedia('(min-width: 901px)');
   var artLoading = false;
   if (artHost) {
     var loadArt = function () {
-      if (!desktopArt.matches || artLoading || artHost.dataset.ready === 'true') return;
+      if (artLoading || artHost.dataset.ready === 'true') return;
       artLoading = true;
       import('./hero-art.js').then(function (module) {
         module.initHeroArt(artHost);
@@ -107,12 +106,9 @@
       });
     };
     window.addEventListener('load', function () {
-      if (desktopArt.matches) {
-        if ('requestIdleCallback' in window) requestIdleCallback(loadArt, { timeout: 3000 });
-        else setTimeout(loadArt, 1200);
-      }
+      if ('requestIdleCallback' in window) requestIdleCallback(loadArt, { timeout: 3000 });
+      else setTimeout(loadArt, 1200);
     }, { once: true });
-    if (desktopArt.addEventListener) desktopArt.addEventListener('change', loadArt);
   }
 
 
