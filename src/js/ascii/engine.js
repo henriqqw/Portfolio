@@ -80,7 +80,7 @@ export function mountAsciiScene(canvas, scene, options) {
   options = options || {};
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var card = { w: 0, h: 0, cw: 7, ch: 12, ox: 0, oy: 0, g: null, s: null, stars: [] };
-  var theme = { pal: scene.pal.dark, bg: '#050506', dim: '#55555c', accent: '#ff7a45' };
+  var theme = { pal: scene.pal.dark, bg: '#050506', dim: '#55555c', accent: '#ff7a45', red: '#ff2d3d' };
   var env = { px: 0, py: 0, narrow: false };
   var visible = true, time = 6, last = 0;
   // Starts on the first frame the canvas is actually on screen; null = waiting, -1 = done
@@ -92,6 +92,7 @@ export function mountAsciiScene(canvas, scene, options) {
     theme.bg = cssVar('--bg', '#050506');
     theme.dim = cssVar('--dim', '#55555c');
     theme.accent = cssVar('--ember', '#ff7a45');
+    theme.red = cssVar('--red', '#ff2d3d');
   }
 
   function resize() {
@@ -118,7 +119,7 @@ export function mountAsciiScene(canvas, scene, options) {
     card.stars = [];
     if (options.stars !== undefined ? options.stars : scene.stars !== false) {
       for (var i = 0, n = Math.round(g.n / 90); i < n; i++) {
-        card.stars.push({ i: Math.floor(Math.random() * g.n), ph: Math.random() * TAU, sp: 0.4 + Math.random() * 1.6, accent: Math.random() < 0.08 });
+        card.stars.push({ i: Math.floor(Math.random() * g.n), ph: Math.random() * TAU, sp: 0.4 + Math.random() * 1.6, tint: (function (r) { return r < 0.07 ? 'accent' : r < 0.12 ? 'red' : 'dim'; })(Math.random()) });
       }
     }
     // Arrival of each cell during the entrance: distance from the center plus a little noise
@@ -186,7 +187,7 @@ export function mountAsciiScene(canvas, scene, options) {
       var tw = 0.5 + 0.5 * Math.sin(time * st.sp + st.ph);
       if (tw < 0.25) continue;
       ctx.globalAlpha = (0.3 + 0.6 * tw) * clamp(intro.p * 1.6 - 0.6, 0, 1);
-      ctx.fillStyle = st.accent ? theme.accent : theme.dim;
+      ctx.fillStyle = theme[st.tint];
       ctx.fillText(tw > 0.9 ? '+' : '.', (st.i % W) * card.cw + card.ox, ((st.i / W) | 0) * card.ch + card.oy);
     }
     ctx.globalAlpha = 1;

@@ -129,7 +129,7 @@ html[data-theme="light"] {
 .hero h1 em { color: var(--text); font-style: normal; }
 .title-final-word { white-space: nowrap; }
 .type-cursor { margin-left: .04em; color: var(--red); font: 400 1em/.9 var(--pixel); }
-.hero-copy > p:not(.kicker) { max-width: 35rem; margin: 1.75rem 0 0; color: var(--muted); font-size: clamp(0.875rem, 1.25vw, 1rem); }
+.hero-copy > p:not(.kicker):not(.hero-prompt) { max-width: 35rem; margin: 1.75rem 0 0; color: var(--muted); font-size: clamp(0.875rem, 1.25vw, 1rem); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 .watcher { display: grid; place-items: center; min-width: 0; }
 /* Like aky.red: one starfield behind the whole hero, reaching up behind the (transparent) menu */
@@ -368,7 +368,7 @@ footer a:hover { color: var(--red); }
   /* Like aky.red on phones: the art leads the hero, full-bleed and cropped at the sides, copy below */
   .hero { padding-top: 0.5rem; }
   .watcher { order: -1; margin-inline: calc(50% - 50vw); }
-  .hero-art { height: clamp(18rem, 92vw, 36rem); }
+  .hero-art { height: clamp(10rem, min(56vw, 24svh), 24rem); }
   .about-content, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
   .about-facts { margin-top: 0; }
   .lab-grid { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -393,9 +393,14 @@ footer a:hover { color: var(--red); }
   body { font-size: 0.8125rem; }
   .shell { width: min(calc(100% - 2.25rem), var(--content)); }
   .site-nav { padding-inline: 1.125rem; }
-  .hero { padding-block: 0.5rem 4rem; }
+  .hero { gap: 0.5rem; padding-block: 0.25rem 3rem; }
+  .hero .kicker { margin-bottom: 0.75rem; }
+  .hero-prompt { margin: 0 0 0.5rem; }
+  .hero h1 { margin-bottom: 0.75rem; }
+  .hero-copy > p:not(.kicker):not(.hero-prompt) { margin-top: 0.875rem; }
+  .hero .actions { margin-top: 1.25rem; }
   .hero h1 { font-size: clamp(3.5rem, 18vw, 6.2rem); }
-  .hero-copy > p:not(.kicker) { font-size: 0.8125rem; }
+  .hero-copy > p:not(.kicker):not(.hero-prompt) { font-size: 0.8125rem; }
   .section, .projects { padding-block: 4.5rem; }
   .section h2, .contact h2 { font-size: clamp(1.85rem, 9vw, 2.6rem); }
   .project, .article-card { grid-template-columns: 1fr; gap: 0.75rem; }
