@@ -1,0 +1,22 @@
+---
+import { articleKind, posts } from '../js/blog-data.js';
+import { url, useStrings } from '../lib/i18n.js';
+
+const { lang } = Astro.props;
+const t = useStrings(lang);
+const blog = url(lang, 'blog/');
+const two = (n) => String(n).padStart(2, '0');
+const writeups = posts.filter((post) => articleKind(post) === 'WRITEUP').length;
+---
+
+<div class="blog-topline">
+  <nav aria-label={t('blog.filterAria')}>
+    <ul class="blog-filters">
+      <li><a class="active" href={blog} aria-current="page">{t('blog.all')}</a></li>
+      <li><a href={`${blog}type/writeup/`}>{t('blog.writeups')} {two(writeups)}</a></li>
+      <li><a href={`${blog}type/${t('blog.article').toLowerCase()}/`}>{t('blog.articles')} {two(posts.length - writeups)}</a></li>
+      <li><a href={`${blog}tags/`}>tags</a></li>
+    </ul>
+  </nav>
+  <span>{two(posts.length)} posts</span>
+</div>

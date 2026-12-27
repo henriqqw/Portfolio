@@ -90,7 +90,7 @@ export function mountAsciiScene(canvas, scene, options) {
     var light = document.documentElement.dataset.theme === 'light';
     theme.pal = light && scene.pal.light ? scene.pal.light : scene.pal.dark;
     theme.bg = cssVar('--bg', '#050506');
-    theme.dim = cssVar('--dim', '#55555c');
+    theme.dim = cssVar('--star', '#55555c');
     theme.accent = cssVar('--ember', '#ff7a45');
     theme.red = cssVar('--red', '#ff2d3d');
   }

@@ -1,0 +1,29 @@
+---
+import ProjectStats from './ProjectStats.astro';
+import { useStrings } from '../lib/i18n.js';
+
+const { project, number, lang } = Astro.props;
+const t = useStrings(lang);
+const { image } = project;
+const src = `/images/${image.src}-768.webp`;
+const post = project.post && `/blog/posts/${project.post}/`;
+const github = project.repo && `https://github.com/${project.repo}`;
+---
+
+<article class="project reveal" data-tags={project.tags.join(' ')} data-href={post || project.site || github}>
+  <img src={src} srcset={image.small ? `/images/${image.src}-480.webp 480w, ${src} 768w` : undefined} sizes="(max-width: 560px) calc(100vw - 36px), 150px" alt={project.alt[lang]} width="768" height={image.height} loading="lazy" decoding="async" />
+  <div>
+    <header>
+      <small>{String(number).padStart(2, '0')} / {t(`filter.${project.kind}`).toUpperCase()}</small>
+      <div class="project-links">
+        {post && <a class="project-case" href={post}>{t('projects.case')}</a>}
+        {github && <a href={github} target="_blank" rel="noreferrer">github ↗</a>}
+        {project.site && <a href={project.site} target="_blank" rel="noreferrer">{t('projects.site')}</a>}
+      </div>
+    </header>
+    <h3>{project.name}</h3>
+    <p>{project.desc[lang]}</p>
+    <ul>{project.stack.map((item) => <li>{item}</li>)}</ul>
+    {project.repo && <ProjectStats repo={project.repo} lang={lang} />}
+  </div>
+</article>

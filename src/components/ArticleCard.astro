@@ -1,16 +1,16 @@
 ---
-import { formatDate, readLabel } from '../js/articles.js';
+import { formatDate, listTitle, readLabel } from '../js/articles.js';
+import { postSlug } from '../js/blog-data.js';
+import { useStrings } from '../lib/i18n.js';
 
-const { article } = Astro.props;
-const date = formatDate(article.date, 'pt');
-const minutes = readLabel(article.readMinutes, 'pt');
+const { article, lang } = Astro.props;
+const t = useStrings(lang);
 ---
 
-<a class="article-card reveal" href={`/blog/posts/${article.slug || article.id}/`}>
+<a class="article-card reveal" href={`/blog/posts/${postSlug(article)}/`}>
   <img
     src={article.image.src}
-    alt={article.alt.pt}
-    data-i18n-alt={`art.${article.id}.alt`}
+    alt={article.alt[lang]}
     width={article.image.width}
     height={article.image.height}
     loading="lazy"
@@ -18,11 +18,11 @@ const minutes = readLabel(article.readMinutes, 'pt');
   />
   <div>
     <header>
-      <small><time datetime={article.date} data-i18n={`art.${article.id}.date`}>{date}</time> · <span data-i18n={`art.${article.id}.read`}>{minutes}</span></small>
-      <span class="article-link" data-i18n="articles.read">ler artigo ↗</span>
+      <small><time datetime={article.date}>{formatDate(article.date, lang)}</time> · <span>{readLabel(article.readMinutes, lang)}</span>{t('blog.inEnglish') && ` · ${t('blog.inEnglish')}`}</small>
+      <span class="article-link">{t('articles.read')}</span>
     </header>
-    <h3>{article.title}</h3>
-    <p data-i18n={`art.${article.id}.desc`}>{article.desc.pt}</p>
+    <h3>{listTitle(article, lang)}</h3>
+    <p>{article.desc[lang]}</p>
     <ul>{article.tags.map((tag) => <li>{tag}</li>)}</ul>
   </div>
 </a>

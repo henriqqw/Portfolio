@@ -25,6 +25,9 @@ export function allTags() {
     .sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
+// A tag page with a single post repeats that post, so it stays out of search results
+export const isThinTag = (tag) => tag.count < 2;
+
 export function articleKind(post) {
   return post.kind || 'ARTIGO';
 }

@@ -1,0 +1,30 @@
+---
+import BlogLayout from '../../../../../layouts/BlogLayout.astro';
+import BlogPostCard from '../../../../../components/BlogPostCard.astro';
+import { articleKind, posts } from '../../../../../js/blog-data.js';
+import { langPaths, url, useStrings } from '../../../../../lib/i18n.js';
+
+// PT: /blog/type/artigo/ — EN: /en/blog/type/article/
+export function getStaticPaths() {
+  return langPaths().flatMap(({ params, props }) => ['WRITEUP', 'ARTIGO'].map((kind) => ({
+    params: { ...params, kind: kind === 'ARTIGO' && props.lang === 'en' ? 'article' : kind.toLowerCase() },
+    props: { ...props, kind }
+  })));
+}
+
+const { lang, kind } = Astro.props;
+const t = useStrings(lang);
+const blog = url(lang, 'blog/');
+const label = t(kind === 'WRITEUP' ? 'blog.writeups' : 'blog.articles');
+const filtered = posts.filter((post) => articleKind(post) === kind);
+---
+
+<BlogLayout title={label} lang={lang} current="posts" noindex>
+  <a class="blog-back-link" href={blog}>{t('blog.allPosts')}</a>
+  <div class="blog-breadcrumb"><a href={blog}>blog</a><span>/</span><span>{label}</span></div>
+  <h1 class="blog-page-title">{label}<span>_</span></h1>
+  <div class="blog-topline"><span>{t('blog.byType')}</span><span>{String(filtered.length).padStart(2, '0')} posts</span></div>
+  <section class="blog-post-list" aria-label={label}>
+    {filtered.map((article) => <BlogPostCard article={article} lang={lang} />)}
+  </section>
+</BlogLayout>

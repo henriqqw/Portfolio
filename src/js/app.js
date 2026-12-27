@@ -1,7 +1,7 @@
 /* ============================================================
    caosdev — Main Script
    Handles: navbar (mobile menu, scroll spy, blur on scroll),
-   project filters, scroll reveal, footer year
+   project filters, scroll reveal, language hint
    ============================================================ */
 
 (function () {
@@ -11,16 +11,21 @@
   var toggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');
 
-  function closeMenu() {
-    if (!navLinks) return;
-    navLinks.classList.remove('open');
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
   }
+  function closeMenu() { setMenu(false); }
 
   if (toggle && navLinks) {
     toggle.addEventListener('click', function () {
-      var isOpen = navLinks.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(isOpen));
+      setMenu(!navLinks.classList.contains('open'));
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+      closeMenu();
+      toggle.focus();
     });
 
     navLinks.querySelectorAll('a').forEach(function (link) {
@@ -40,7 +45,7 @@
   var backToTop = document.getElementById('backToTop');
 
   /* ——— Scroll spy — highlights the nav link for the current section ——— */
-  var navAnchors = document.querySelectorAll('.navlinks a');
+  var navAnchors = document.querySelectorAll('.navlinks > a');
   var sections = document.querySelectorAll('section[id]');
 
   var scrollFrame = 0;
@@ -118,26 +123,28 @@
   var emptyMessage = document.getElementById('empty-message');
 
   projects.forEach(function (project) {
-    var githubUrl = project.dataset.github;
-    if (githubUrl) {
+    var href = project.dataset.href;
+    if (href) {
       project.style.cursor = 'pointer';
       project.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
-        window.open(githubUrl, '_blank', 'noopener,noreferrer');
+        if (href.charAt(0) === '/') window.location.href = href;
+        else window.open(href, '_blank', 'noopener,noreferrer');
       });
     }
   });
 
-  /* ——— "+ ver mais" / "− ver menos": reveals PAGE_SIZE more items per click;
+  /* ——— "+ ver mais" / "− ver menos": reveals one more page per click;
      once everything is visible the button collapses back to the first page ——— */
-  var PAGE_SIZE = 3;
+  var PROJECTS_PAGE = 4;
+  var ARTICLES_PAGE = 3;
 
   function updateMoreButton(button, allVisible, needed) {
     if (!button) return;
     button.parentElement.hidden = !needed;
     button.setAttribute('aria-expanded', String(allVisible));
-    button.querySelector('[data-i18n="common.more"]').hidden = allVisible;
-    button.querySelector('[data-i18n="common.less"]').hidden = !allVisible;
+    button.querySelector('[data-more]').hidden = allVisible;
+    button.querySelector('[data-less]').hidden = !allVisible;
   }
 
   // Collapsing pulls content out from above the button, so bring it back into view
@@ -146,14 +153,14 @@
   }
 
   // Next visible count after a click: one more page, or back to the first page
-  function nextVisible(visible, total) {
-    return visible >= total ? PAGE_SIZE : visible + PAGE_SIZE;
+  function nextVisible(visible, total, page) {
+    return visible >= total ? page : visible + page;
   }
 
   /* ——— Projects: filter + paging ——— */
   var moreButton = document.getElementById('projectsMore');
   var selectedFilter = 'all';
-  var projectsVisible = PAGE_SIZE;
+  var projectsVisible = PROJECTS_PAGE;
   var projectsMatched = 0;
 
   function renderProjects() {
@@ -169,16 +176,17 @@
 
     projectsMatched = matched;
     if (emptyMessage) emptyMessage.hidden = matched > 0;
-    updateMoreButton(moreButton, projectsVisible >= matched, matched > PAGE_SIZE);
+    updateMoreButton(moreButton, projectsVisible >= matched, matched > PROJECTS_PAGE);
   }
 
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       selectedFilter = btn.dataset.filter;
-      projectsVisible = PAGE_SIZE;
+      projectsVisible = PROJECTS_PAGE;
 
       filters.forEach(function (f) {
         f.classList.toggle('active', f === btn);
+        f.setAttribute('aria-pressed', String(f === btn));
       });
 
       renderProjects();
@@ -188,7 +196,7 @@
   if (moreButton) {
     moreButton.addEventListener('click', function () {
       var collapsing = projectsVisible >= projectsMatched;
-      projectsVisible = nextVisible(projectsVisible, projectsMatched);
+      projectsVisible = nextVisible(projectsVisible, projectsMatched, PROJECTS_PAGE);
       renderProjects();
       if (collapsing) keepInView(moreButton);
     });
@@ -200,20 +208,20 @@
   /* ——— Articles: same paging, no filters ——— */
   var articles = document.querySelectorAll('.article-card');
   var articlesMore = document.getElementById('articlesMore');
-  var articlesVisible = PAGE_SIZE;
+  var articlesVisible = ARTICLES_PAGE;
 
   function renderArticles() {
     articles.forEach(function (article, i) {
       article.classList.toggle('hidden', i >= articlesVisible);
     });
 
-    updateMoreButton(articlesMore, articlesVisible >= articles.length, articles.length > PAGE_SIZE);
+    updateMoreButton(articlesMore, articlesVisible >= articles.length, articles.length > ARTICLES_PAGE);
   }
 
   if (articlesMore) {
     articlesMore.addEventListener('click', function () {
       var collapsing = articlesVisible >= articles.length;
-      articlesVisible = nextVisible(articlesVisible, articles.length);
+      articlesVisible = nextVisible(articlesVisible, articles.length, ARTICLES_PAGE);
       renderArticles();
       if (collapsing) keepInView(articlesMore);
     });
@@ -244,52 +252,9 @@
   }
 
 
-  /* ——— Terminal window controls ——— */
-  document.querySelectorAll('.terminal-controls').forEach(function (controls) {
-    var win = controls.closest('.terminal, .lab-window');
-    if (!win) return;
-
-    var body = win.querySelector('.terminal-body, .tech-card-body, pre');
-    var closeBtn = controls.querySelector('.close');
-    var minBtn = controls.querySelector('.min');
-    var maxBtn = controls.querySelector('.max');
-
-    // Close / reset
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (body) {
-          body.style.display = body.style.display === 'none' ? '' : 'none';
-        }
-      });
-    }
-
-    // Minimize / collapse
-    if (minBtn) {
-      minBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (body) {
-          body.style.display = body.style.display === 'none' ? '' : 'none';
-        }
-      });
-    }
-
-    // Maximize / restore
-    if (maxBtn) {
-      maxBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (body) {
-          body.style.display = '';
-        }
-      });
-    }
-  });
-
-
-  /* ——— Footer year ——— */
-  var yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  /* ——— English hint on the PT page, for browsers set to another language.
+     A link rather than a redirect, so crawlers and shared URLs keep working ——— */
+  var langHint = document.getElementById('langHint');
+  if (langHint && !/^pt/i.test(navigator.language || 'pt')) langHint.hidden = false;
 
 })();

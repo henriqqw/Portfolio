@@ -16,9 +16,6 @@ var ICONS = {
 // Where each stat links to on GitHub
 var PAGES = { stars: '/stargazers', forks: '/forks', contributors: '/graphs/contributors' };
 
-// Default (PT) labels; i18n.js swaps them through the gh.* keys
-var LABELS = { stars: 'estrelas no GitHub', forks: 'forks no GitHub', contributors: 'contribuidores' };
-
 // Text shown next to an icon, or null to leave that stat off the card:
 // zeros say nothing, and a single contributor is just the author
 function formatStat(count, name) {
@@ -33,15 +30,16 @@ function icon(name) {
     ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
 }
 
-export function renderRepoStats(repo, stats) {
+// t: string lookup for the page language (src/lib/i18n.js)
+export function renderRepoStats(repo, stats, t) {
   if (!stats) return '';
 
   var items = ['stars', 'forks', 'contributors'].map(function (name) {
     var text = formatStat(stats[name], name);
     if (text == null) return '';
     return '<a class="stat-' + name + '" href="https://github.com/' + repo + PAGES[name] + '" target="_blank" rel="noreferrer"' +
-      ' data-i18n-title="gh.' + name + '" title="' + LABELS[name] + '">' +
-      icon(name) + '<span>' + text + '</span><span class="sr-only" data-i18n="gh.' + name + '">' + LABELS[name] + '</span></a>';
+      ' title="' + t('gh.' + name) + '">' +
+      icon(name) + '<span>' + text + '</span><span class="sr-only"> ' + t('gh.' + name) + '</span></a>';
   }).join('');
 
   return items ? '<div class="project-stats">' + items + '</div>' : '';

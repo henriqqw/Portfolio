@@ -1,21 +1,26 @@
 {
-  "henriqqw/Proxy0x": {
-    "stars": 3,
-    "forks": 0,
-    "contributors": 1
-  },
-  "henriqqw/AnimeCaos": {
-    "stars": 37,
-    "forks": 3,
-    "contributors": 3
-  },
-  "henriqqw/KhaosMCP-Pentester-Agent": {
-    "stars": 7,
+  "henriqqw/Khaos-Pentester-Agent": {
+    "stars": 8,
     "forks": 1,
     "contributors": 2
   },
+  "henriqqw/AnimeCaos": {
+    "stars": 38,
+    "forks": 5,
+    "contributors": 3
+  },
+  "henriqqw/Proxy0x": {
+    "stars": 4,
+    "forks": 0,
+    "contributors": 1
+  },
   "henriqqw/emporio-da-musica-agent": {
     "stars": 2,
+    "forks": 0,
+    "contributors": 1
+  },
+  "henriqqw/auditflow-main": {
+    "stars": 1,
     "forks": 0,
     "contributors": 1
   },
@@ -30,22 +35,12 @@
     "contributors": 1
   },
   "henriqqw/XMLRPC-Bruteforce": {
-    "stars": 18,
+    "stars": 19,
     "forks": 1,
-    "contributors": 1
-  },
-  "henriqqw/Axion": {
-    "stars": 1,
-    "forks": 0,
     "contributors": 1
   },
   "henriqqw/WinOPT-Enterprise": {
     "stars": 5,
-    "forks": 0,
-    "contributors": 1
-  },
-  "henriqqw/auditflow-main": {
-    "stars": 1,
     "forks": 0,
     "contributors": 1
   },

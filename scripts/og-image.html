@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Source of public/og/home-*.png (1200×630). Rebuild with: npm run build:og -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Pixel; src: url(../node_modules/@fontsource/departure-mono/files/departure-mono-latin-400-normal.woff2); }
+  @font-face { font-family: Mono; src: url(../node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2); }
+  body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 72px 80px; background: #050506; color: #e9e7e2; font: 28px/1.4 Mono; border-left: 12px solid #ff2d3d; display: flex; flex-direction: column; }
+  .prompt { color: #8b8b92; } .prompt b, h1 i { color: #ff2d3d; font-weight: 400; font-style: normal; }
+  h1 { margin: 28px 0 36px; font: 400 132px/.92 Pixel; letter-spacing: -.02em; }
+  .role { font-size: 36px; } .foot { margin-top: auto; color: #8b8b92; }
+</style>
+<div class="prompt"><b>henrique@dev</b>:~$ whoami</div>
+<h1>henrique<br>lanzoni<i>_</i></h1>
+<div class="role"></div>
+<div class="foot">Go · Python · TypeScript</div>
+<script>
+  document.querySelector('.role').textContent = location.hash === '#en'
+    ? 'Automation, AI agents and security.' : 'Automação, agentes de IA e segurança.';
+</script>

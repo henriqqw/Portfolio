@@ -11,11 +11,10 @@ npm run dev
 
 O Astro inicia em `http://127.0.0.1:4321` com hot reload. Rotas locais:
 
-- `/` — portfolio
-- `/blog/` — artigos
-- `/blog/tags/` — tags
-- `/blog/posts/<slug>/` — página de artigo
-- `/feed.xml` — RSS
+- `/` — portfolio em português; `/en/` em inglês
+- `/blog/` e `/en/blog/` — artigos, tags e tipos
+- `/blog/posts/<slug>/` — página de artigo, no idioma do texto (inglês)
+- `/feed.xml` — RSS com o texto completo
 
 ## Build
 
@@ -26,12 +25,18 @@ npm run preview
 
 ## Estrutura
 
-- `src/pages/` — rotas Astro, páginas de artigos e endpoints RSS/sitemap
-- `src/layouts/` — layouts do portfolio e do blog
-- `src/components/` — cartões de artigos e estatísticas de projetos
-- `src/data/articles.json` — metadados dos artigos e tags
+- `src/pages/[...lang]/` — rotas que existem em PT e EN
+- `src/pages/blog/posts/` — páginas de artigo; `src/pages/feed.xml.ts` e `sitemap.xml.ts` — feed e sitemap
+- `src/data/strings.js` — textos da interface em PT e EN, renderizados no build
+- `src/data/projects.js` — cards de projeto, na ordem em que aparecem
+- `src/data/articles.json` — metadados dos artigos; o texto fica em `src/content/posts/<slug>.md`
 - `src/styles/` — identidade visual e estilos responsivos
-- `public/images/` — imagens públicas dos projetos, certificados e artigos
 - `src/js/` — interações progressivas em JavaScript
+- `api/track.js` — recebe os eventos de analytics e repassa ao servidor
 
-O feed RSS é gerado a partir de `src/data/articles.json`. O catálogo tem títulos, resumos, datas e imagens que já estavam no portfolio; o texto integral dos artigos ainda precisa ser adicionado ao projeto.
+## Variáveis na Vercel
+
+- `ANALYTICS_ENDPOINT` (use `https://`) e `ANALYTICS_KEY` — sem as duas, os eventos são descartados
+- `VITE_UMAMI_WEBSITE_ID` — opcional, carrega o Umami
+
+A imagem de compartilhamento é gerada com `npm run build:og` a partir de `scripts/og-image.html`.

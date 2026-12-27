@@ -1,0 +1,12 @@
+---
+/* PT / EN links; each language has its own URL */
+import { useStrings, HTML_LANG } from '../lib/i18n.js';
+const { lang, alternates } = Astro.props;
+const t = useStrings(lang);
+---
+
+<div class="lang-switch" role="group" aria-label={t('nav.lang')}>
+  {['pt', 'en'].map((code) => (
+    <a class:list={['lang-btn', { active: code === lang }]} href={alternates[code]} lang={HTML_LANG[code]} hreflang={HTML_LANG[code]} aria-current={code === lang ? 'true' : undefined} data-track={`lang.${code}`}>{code.toUpperCase()}</a>
+  ))}
+</div>

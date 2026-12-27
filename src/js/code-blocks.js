@@ -25,9 +25,9 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
     const code = button.closest('.code-block')?.querySelector('pre code');
     if (!code) return;
     const text = code.innerText.replace(/\n$/, '');
-    label.textContent = (await copyText(text)) ? 'copiado' : 'erro';
+    label.textContent = (await copyText(text)) ? 'copied' : 'error';
     button.classList.add('is-copied');
     clearTimeout(timer);
-    timer = setTimeout(() => { label.textContent = 'copiar'; button.classList.remove('is-copied'); }, 1800);
+    timer = setTimeout(() => { label.textContent = 'copy'; button.classList.remove('is-copied'); }, 1800);
   });
 });

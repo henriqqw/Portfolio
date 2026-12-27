@@ -46,6 +46,7 @@
       fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        keepalive: true, // clicks that leave the page still get recorded
         body: JSON.stringify({
           eventName: eventName,
           visitorId: visitorId,
@@ -63,28 +64,29 @@
   window.trackEvent = track;
 
   document.addEventListener('DOMContentLoaded', function () {
+    // data-track is the same in PT and EN, so one link is one metric
+    function label(link) { return link.getAttribute('data-track') || link.textContent.trim(); }
 
     // 1. Page view
-    track('page_view', { title: document.title });
+    track('page_view', { title: document.title, lang: document.documentElement.lang });
 
     // 2. Navigation clicks
     document.querySelectorAll('.navlinks a').forEach(function (link) {
       link.addEventListener('click', function () {
-        // The i18n key is the same in PT and EN, so one link is one metric
         track('nav_click', {
-          label: link.getAttribute('data-i18n') || link.textContent.trim(),
+          label: label(link),
           href: link.getAttribute('href')
         });
       });
     });
 
-    // 3. Hero CTA clicks
-    document.querySelectorAll('.actions .button').forEach(function (btn) {
+    // 3. CTA clicks (hero and end of post)
+    document.querySelectorAll('.actions .button:not([data-contact]), .post-cta .button:not([data-contact])').forEach(function (btn) {
       btn.addEventListener('click', function () {
         track('cta_click', {
-          label: btn.textContent.trim(),
+          label: label(btn),
           href: btn.getAttribute('href'),
-          channel: 'hero'
+          channel: btn.closest('.post-cta') ? 'post' : 'hero'
         });
       });
     });
@@ -102,11 +104,10 @@
     });
 
     // 5. Contact link clicks
-    document.querySelectorAll('.contact-list a').forEach(function (link) {
+    document.querySelectorAll('[data-contact]').forEach(function (link) {
       link.addEventListener('click', function () {
-        var label = link.querySelector('small');
         track('contact_click', {
-          platform: label ? label.textContent.trim() : 'unknown',
+          platform: link.getAttribute('data-contact'),
           href: link.href
         });
       });

@@ -1,0 +1,335 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import Logo from '../../components/Logo.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
+import articles from '../../data/articles.json';
+import { PROJECTS } from '../../data/projects.js';
+import { STACK, BIOS_TEXT, text, iconSvg } from '../../data/stack.js';
+import { langPaths, url, useStrings } from '../../lib/i18n.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = useStrings(lang);
+
+const NAV = ['projects', 'journey', 'about', 'security', 'blog', 'contact'];
+const navHref = (name) => (name === 'blog' ? url(lang, 'blog/') : name === 'security' ? '#lab' : `#${name}`);
+const FILTERS = ['all', 'product', 'security', 'tool', 'data', 'web'];
+const CERTS = [
+  { href: 'https://solyd.com.br/verificar/eyJ0JpKWYG/', logo: '/images/solyd_treinamentos_logo.webp', name: 'Hacking & Pentest 2.0', issuer: 'Solyd Offensive Security · 2025' },
+  { href: 'https://desecsecurity.com/valida-certificado/ZBUH-TOOJG-NFOA', logo: '/images/desec_security_logo.webp', name: 'Introdução ao Pentest Prático', issuer: 'Desec Security · 2025' },
+  { href: 'https://courses.redteamleaders.com/completion/7b856d4d8ae9a5a9', logo: '/images/red_team_leaders_logo.webp', name: 'Python para Segurança Ofensiva', issuer: 'Red Team Leaders · 2025' },
+  { href: 'https://www.coursera.org/account/accomplishments/verify/H1L4RIQK40YM', logo: '/images/ibm_logo.webp', name: 'Fundamentos de Cibersegurança', issuer: 'IBM · 2025' },
+  // The issuer's page for this one returns 404; add the link back when it works again
+  { href: null, logo: '/images/xpinc_logo.webp', name: 'Google Hacking para Offsec', issuer: 'XP Inc · 2025' }
+];
+---
+
+<SiteLayout lang={lang}>
+  <a class="skip-link" href="#conteudo">{t('common.skip')}</a>
+
+  <!-- ======================== HEADER ======================== -->
+  <nav id="mainNav" class="site-nav" aria-label={t('nav.aria')}>
+    <div id="scrollProgress" class="scroll-progress"></div>
+    <a href="#hero" class="brand brand-logo">
+      <Logo height={24} class="logo-full" />
+      <Logo parts={[{ text: 'H', tone: 'base' }, { text: 'L', tone: 'accent' }]} height={24} class="logo-mark" />
+    </a>
+
+    <button id="navToggle" class="nav-toggle" type="button" data-label-open={t('nav.open')} data-label-close={t('nav.close')} aria-label={t('nav.open')} aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div id="navLinks" class="navlinks">
+      {NAV.map((name) => <a href={navHref(name)} data-track={`nav.${name}`}>{t(`nav.${name}`)}</a>)}
+      <LangSwitch lang={lang} alternates={{ pt: '/', en: '/en/' }} />
+      <ThemeToggle lang={lang} />
+    </div>
+  </nav>
+
+  <main id="conteudo">
+
+    <!-- ======================== HERO ======================== -->
+    <section id="hero" class="hero shell">
+      <canvas class="hero-stars" id="heroStars" aria-hidden="true"></canvas>
+      <div class="hero-copy reveal">
+        <p class="kicker">{t('hero.kicker')}</p>
+        <p class="hero-prompt"><span>henrique@dev</span>:~$ whoami</p>
+        <h1>Henrique<br><span class="title-last-line"><em>Lanzoni</em><span class="type-cursor" aria-hidden="true">_</span></span></h1>
+        <p class="hero-role">{t('hero.role')}</p>
+        <p>{t('hero.intro')}</p>
+        <div class="actions">
+          <a class="button button-main" href="#projects" data-track="hero.projects">{t('hero.ctaProjects')} <b aria-hidden="true">↓</b></a>
+          <a class="button" href="#contact" data-track="hero.contact">{t('hero.ctaContact')} <b aria-hidden="true">→</b></a>
+        </div>
+        <div class="hero-status"><span class="status-dot"></span>{t('hero.status')}</div>
+        {lang === 'pt' && <a class="lang-hint" id="langHint" href="/en/" lang="en" hreflang="en" data-track="lang.hint" hidden>Read this in English →</a>}
+      </div>
+
+      <aside class="watcher reveal" aria-hidden="true">
+        <div class="hero-art" id="heroArt"></div>
+      </aside>
+    </section>
+
+    <!-- ======================== PROJETOS ======================== -->
+    <section id="projects" class="section projects">
+      <div class="shell">
+        <header class="section-title reveal">
+          <p class="kicker">{t('projects.kicker')}</p>
+          <h2 set:html={t('projects.title')} />
+          <p class="description">{t('projects.description')}</p>
+        </header>
+
+        <div class="filter-list reveal" role="group" aria-label={t('projects.filterAria')}>
+          {FILTERS.map((name) => (
+            <button type="button" class:list={['filter', { active: name === 'all' }]} data-filter={name} aria-pressed={name === 'all' ? 'true' : 'false'}>{t(`filter.${name}`)}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="project-list shell">
+        {PROJECTS.map((project, i) => <ProjectCard project={project} number={i + 1} lang={lang} />)}
+      </div>
+
+      <div class="show-more shell" hidden>
+        <button id="projectsMore" class="button" type="button" aria-controls="projects" aria-expanded="false">
+          <span data-more>{t('common.more')}</span>
+          <span data-less hidden>{t('common.less')}</span>
+        </button>
+      </div>
+
+      <p id="empty-message" class="empty shell" hidden>{t('projects.empty')}</p>
+    </section>
+
+    <!-- ======================== EXPERIÊNCIA ======================== -->
+    <section id="journey" class="section shell">
+      <header class="section-title reveal">
+        <p class="kicker">{t('journey.kicker')}</p>
+        <h2 set:html={t('journey.title')} />
+      </header>
+
+      <ol class="timeline reveal">
+        <li>
+          <time>2025 – 2026</time>
+          <div>
+            <h3>{t('journey.job1.title')}</h3>
+            <p>{t('journey.job1.desc')}</p>
+          </div>
+        </li>
+        <li>
+          <time>2025</time>
+          <div>
+            <h3>{t('journey.job2.title')}</h3>
+            <p>{t('journey.job2.desc')}</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ======================== SOBRE ======================== -->
+    <section id="about" class="section shell">
+      <header class="section-title reveal">
+        <p class="kicker">{t('about.kicker')}</p>
+        <h2 set:html={t('about.title')} />
+      </header>
+
+      <div class="about-content reveal">
+        <div class="about-copy">
+          <p class="intro">{t('about.intro')}</p>
+          <p class="muted">{t('about.muted')}</p>
+        </div>
+        <dl class="about-facts">
+          <div><dt>{t('about.factFocus')}</dt><dd>{t('about.factFocusValue')}</dd></div>
+          <div><dt>{t('about.factLang')}</dt><dd>Go, Python, TypeScript</dd></div>
+          <div><dt>{t('about.factInfra')}</dt><dd>{t('about.factInfraValue')}</dd></div>
+          <div><dt>{t('about.factData')}</dt><dd>{t('about.factDataValue')}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ======================== STACK ======================== -->
+    <section id="stack" class="section shell">
+      <header class="section-title reveal">
+        <p class="kicker">{t('stack.kicker')}</p>
+        <h2 set:html={t('stack.title')} />
+      </header>
+
+      <div class="bios reveal" data-bios>
+        <div class="bios-top">
+          <span class="bios-title">STACK SETUP UTILITY</span>
+          <span class="bios-ver">v2026.12</span>
+        </div>
+
+        <div class="bios-tabs" role="tablist" aria-label={BIOS_TEXT[lang].tablist} data-bios-tablist>
+          {STACK.map((group, g) => (
+            <button type="button" class="bios-tab" role="tab" id={`bios-tab-${group.id}`} aria-controls={`bios-panel-${group.id}`} aria-selected={g === 0 ? 'true' : 'false'} tabindex={g === 0 ? 0 : -1} data-group={g}>
+              <span class="bios-tab-key">F{g + 1}</span>
+              <span class="bios-tab-label" data-bios-label={g}>{group.label[lang]}</span>
+              <span class="bios-tab-count">{String(group.items.length).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="bios-main">
+          <div class="bios-panes">
+            {STACK.map((group, g) => (
+              <div class="bios-pane" role="tabpanel" id={`bios-panel-${group.id}`} aria-labelledby={`bios-tab-${group.id}`} hidden={g !== 0}>
+                <p class="bios-pane-head" aria-hidden="true"><span>{group.id.toUpperCase()}.SYS</span><span>STATUS</span></p>
+                <ul class="bios-list" role="listbox" tabindex="0" aria-label={BIOS_TEXT[lang].list} aria-activedescendant={`bios-opt-${group.id}-0`} data-group={g}>
+                  {group.items.map((item, i) => (
+                    <li class="bios-opt" role="option" id={`bios-opt-${group.id}-${i}`} aria-selected={i === 0 ? 'true' : 'false'} data-index={i}>
+                      <span class="bios-cursor" aria-hidden="true">▶</span>
+                      <Fragment set:html={iconSvg(item.icon)} />
+                      <span class="bios-name" data-bios-name={`${g}-${i}`}>{text(item.name, lang)}</span>
+                      <span class="bios-leader" aria-hidden="true"></span>
+                      <span class="bios-state">[Enabled]</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <aside class="bios-help" aria-live="polite" data-bios-help>
+            <p class="bios-help-head">ITEM SPECIFIC HELP</p>
+            <div class="bios-help-id">
+              <span class="bios-help-icon" data-help-icon set:html={iconSvg(STACK[0].items[0].icon, 48)} />
+              <div>
+                <p class="bios-help-module" data-help-module>module 01 / 12</p>
+                <h3 class="bios-help-name" data-help-name>{text(STACK[0].items[0].name, lang)}</h3>
+              </div>
+            </div>
+            <p class="bios-help-desc" data-help-desc>{STACK[0].items[0].desc[lang]}</p>
+            <dl class="bios-help-meta">
+              <div><dt data-help-label="use">{BIOS_TEXT[lang].use}</dt><dd data-help-use>{STACK[0].items[0].use[lang]}</dd></div>
+              <div><dt data-help-label="projects">{BIOS_TEXT[lang].projects}</dt><dd><ul class="bios-chips" data-help-projects>{STACK[0].items[0].projects.map((p) => <li>{p}</li>)}</ul></dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="bios-foot">
+          <p class="bios-status" data-bios-status>{BIOS_TEXT[lang].detected(12, 3)}</p>
+          <div class="bios-keys">
+            <button type="button" class="bios-key" data-bios-key="tab"><kbd>←→</kbd><span data-key-label="tab">{BIOS_TEXT[lang].keys.tab}</span></button>
+            <button type="button" class="bios-key" data-bios-key="item"><kbd>↑↓</kbd><span data-key-label="item">{BIOS_TEXT[lang].keys.item}</span></button>
+            <a class="bios-key" href="#projects" data-bios-key="jump"><kbd>Enter</kbd><span data-key-label="jump">{BIOS_TEXT[lang].keys.jump}</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SEGURANÇA ======================== -->
+    <section id="lab" class="section lab">
+      <div class="shell">
+        <div class="lab-grid">
+          <div class="reveal">
+            <p class="kicker">{t('lab.kicker')}</p>
+            <h2 set:html={t('lab.title')} />
+            <p class="description">{t('lab.description')}</p>
+          </div>
+
+          <div class="lab-window reveal" aria-hidden="true">
+            <div class="terminal-bar">
+              <div class="terminal-controls"><i class="min"></i><i class="max"></i><i class="close"></i></div>
+              <span class="terminal-title">security-lab.sh</span>
+            </div>
+            <pre><code>$ ./certs --verify{'\n'}{CERTS.map((cert) => `[${cert.href ? '+' : ' '}] ${cert.name}\n`)}{'\n'}status: <b>{t('lab.status')}</b></code></pre>
+          </div>
+        </div>
+
+        <div class="certs-grid reveal">
+          {CERTS.map((cert) => {
+            const Card = cert.href ? 'a' : 'div';
+            const link = cert.href ? { href: cert.href, target: '_blank', rel: 'noreferrer' } : {};
+            return (
+              <Card class="cert-card" {...link}>
+                <img src={cert.logo} alt="" width="34" height="34" loading="lazy" class="cert-logo" />
+                <div class="cert-info">
+                  <h3>{cert.name}</h3>
+                  <p>{cert.issuer}</p>
+                </div>
+                {cert.href && <span class="cert-link">{t('lab.verify')}</span>}
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ARTIGOS ======================== -->
+    <section id="articles" class="section shell">
+      <header class="section-title reveal">
+        <p class="kicker">{t('articles.kicker')}</p>
+        <h2 set:html={t('articles.title')} />
+        <p class="description">{t('articles.description')}</p>
+      </header>
+
+      <div class="article-list">
+        {articles.map((article) => <ArticleCard article={article} lang={lang} />)}
+      </div>
+
+      <div class="show-more" hidden>
+        <button id="articlesMore" class="button" type="button" aria-controls="articles" aria-expanded="false">
+          <span data-more>{t('common.more')}</span>
+          <span data-less hidden>{t('common.less')}</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================== CONTATO ======================== -->
+    <section id="contact" class="section contact">
+      <div class="shell contact-grid">
+        <div class="reveal">
+          <p class="kicker">{t('contact.kicker')}</p>
+          <h2 set:html={t('contact.title')} />
+          <p class="description">{t('contact.description')}</p>
+          <div class="actions"><a class="button button-main" href="mailto:lanzonicmpny13@gmail.com" data-contact="EMAIL">{t('contact.cta')} <b aria-hidden="true">→</b></a></div>
+        </div>
+
+        <div class="contact-list reveal">
+          <a href="mailto:lanzonicmpny13@gmail.com" data-contact="EMAIL">
+            <small>EMAIL</small>
+            <span><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg> lanzonicmpny13@gmail.com</span>
+            <b aria-hidden="true">↗</b>
+          </a>
+          <a href="https://www.linkedin.com/in/henrique-lanzoni-ab0828371/" target="_blank" rel="noreferrer" data-contact="LINKEDIN">
+            <small>LINKEDIN</small>
+            <span><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.47v6.27zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> {t('contact.linkedin')}</span>
+            <b aria-hidden="true">↗</b>
+          </a>
+          <a href="https://github.com/henriqqw" target="_blank" rel="noreferrer" data-contact="GITHUB">
+            <small>GITHUB</small>
+            <span><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.43-2.7 5.41-5.27 5.69.42.36.78 1.08.78 2.18 0 1.57-.01 2.84-.01 3.23 0 .31.21.66.79.55A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> github.com/henriqqw</span>
+            <b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>&copy; {new Date().getFullYear()} Henrique Lanzoni</span>
+    <span><a href={url(lang, 'blog/')}>blog</a> &nbsp; <a href="/feed.xml">rss</a></span>
+  </footer>
+
+  <nav class="floating-actions" aria-label={t('float.aria')}>
+    <a id="backToTop" class="floating-action back-to-top" href="#hero" aria-label={t('float.top')} title={t('float.top')}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6"/>
+      </svg>
+    </a>
+    <a class="floating-action floating-contact" href="#contact" aria-label={t('float.contact')} title={t('float.contact')}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+        <path d="M8 9h8M8 13h5"/>
+      </svg>
+    </a>
+  </nav>
+
+  <script>
+    import '../../js/stack-bios.js';
+  </script>
+</SiteLayout>

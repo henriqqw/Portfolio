@@ -1,17 +1,17 @@
 /* ============================================================
    caosdev — GitHub stats sync
    Collects stars, forks and contributors for every project card
-   (its data-github attribute in src/pages/index.astro) into
+   (the repo field in src/data/projects.js) into
    src/data/github-stats.json. The file only changes when a number
    does, so the scheduled workflow commits nothing otherwise.
    `npm run sync:github` runs it locally; set GITHUB_TOKEN to
    avoid the 60 requests/hour anonymous limit.
    ============================================================ */
 
+import { PROJECTS } from '../src/data/projects.js';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const INDEX_FILE = fileURLToPath(new URL('../src/pages/index.astro', import.meta.url));
 const STATS_FILE = fileURLToPath(new URL('../src/data/github-stats.json', import.meta.url));
 
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-github-sync' };
@@ -40,8 +40,7 @@ async function repoStats(repo) {
   };
 }
 
-const html = readFileSync(INDEX_FILE, 'utf8');
-const repos = [...new Set([...html.matchAll(/data-github="https:\/\/github\.com\/([^"]+)"/g)].map((m) => m[1]))];
+const repos = PROJECTS.map((project) => project.repo).filter(Boolean);
 
 const stats = {};
 for (const repo of repos) {

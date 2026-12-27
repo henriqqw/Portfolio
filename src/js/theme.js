@@ -1,9 +1,10 @@
 const toggle = document.getElementById('themeToggle');
 
+// Labels come from the page (data-to-light / data-to-dark), so they follow its language
 function updateThemeButton() {
   if (!toggle) return;
   const light = document.documentElement.dataset.theme === 'light';
-  const label = light ? 'Usar tema escuro' : 'Usar tema claro';
+  const label = light ? toggle.dataset.toDark : toggle.dataset.toLight;
   toggle.setAttribute('aria-label', label);
   toggle.title = label;
   toggle.textContent = light ? '☾' : '☼';

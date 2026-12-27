@@ -5,8 +5,8 @@
    analytics must never surface errors to visitors.
    ============================================================ */
 
-// Set ANALYTICS_ENDPOINT on Vercel to an https:// URL so the key isn't sent in clear text
-const ENDPOINT = process.env.ANALYTICS_ENDPOINT || "http://74.234.32.215/api/v1/events";
+// Required on Vercel, together with ANALYTICS_KEY. Use an https:// URL: the key travels in a header
+const ENDPOINT = process.env.ANALYTICS_ENDPOINT;
 const TIMEOUT_MS = 3000;
 const MAX_BODY_BYTES = 4096;
 
@@ -33,7 +33,11 @@ export default async function handler(req, res) {
   }
 
   const event = sanitize(req.body);
-  if (!event || !process.env.ANALYTICS_KEY) return res.status(202).end();
+  if (!ENDPOINT || !process.env.ANALYTICS_KEY) {
+    console.warn("track: ANALYTICS_ENDPOINT or ANALYTICS_KEY is not set, event dropped");
+    return res.status(202).end();
+  }
+  if (!event) return res.status(202).end();
 
   try {
     await fetch(ENDPOINT, {

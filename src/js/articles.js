@@ -12,19 +12,11 @@ export function formatDate(iso, lang) {
     : parts[2] + ' ' + MONTHS_PT[month] + ' ' + parts[0];
 }
 
+// Listing title. The article itself keeps its original title and language
+export function listTitle(article, lang) {
+  return lang === 'pt' && article.titlePt ? article.titlePt : article.title;
+}
+
 export function readLabel(minutes, lang) {
   return lang === 'en' ? minutes + ' min read' : minutes + ' min de leitura';
 }
-
-export function articleDict(articles) {
-  var dict = {};
-  articles.forEach(function (a) {
-    var key = 'art.' + a.id;
-    dict[key + '.alt'] = a.alt;
-    dict[key + '.desc'] = a.desc;
-    dict[key + '.date'] = { pt: formatDate(a.date, 'pt'), en: formatDate(a.date, 'en') };
-    dict[key + '.read'] = { pt: readLabel(a.readMinutes, 'pt'), en: readLabel(a.readMinutes, 'en') };
-  });
-  return dict;
-}
-

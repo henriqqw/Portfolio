@@ -5,8 +5,10 @@
 ## Conteúdo
 
 - [Portfolio](https://henriquelanzoni.vercel.app/): Perfil profissional, projetos, certificações, stack, experiência e contato.
-- [Blog](https://henriquelanzoni.vercel.app/blog/): Artigos sobre software, automação e segurança.
-- [RSS](https://henriquelanzoni.vercel.app/feed.xml): Feed dos artigos.
+- [Portfolio in English](https://henriquelanzoni.vercel.app/en/): Same content in English.
+- [Blog](https://henriquelanzoni.vercel.app/blog/): Artigos em inglês sobre software, automação e segurança.
+- [Blog, English index](https://henriquelanzoni.vercel.app/en/blog/): Same articles, English interface.
+- [RSS](https://henriquelanzoni.vercel.app/feed.xml): Feed com o texto completo dos artigos.
 - [GitHub](https://github.com/henriqqw): Repositórios e projetos open source.
 - [LinkedIn](https://www.linkedin.com/in/henrique-lanzoni-ab0828371/): Perfil profissional.
 

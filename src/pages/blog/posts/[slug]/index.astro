@@ -3,6 +3,7 @@ import BlogLayout from '../../../../layouts/BlogLayout.astro';
 import BlogPostCard from '../../../../components/BlogPostCard.astro';
 import { formatDate, readLabel } from '../../../../js/articles.js';
 import { posts, postSlug, tagSlug } from '../../../../js/blog-data.js';
+import { HTML_LANG, url, useStrings } from '../../../../lib/i18n.js';
 import { getEntry, render } from 'astro:content';
 
 export function getStaticPaths() {
@@ -10,6 +11,11 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+// The page speaks the article's own language; all posts so far are in English
+const lang = article.lang || 'en';
+const t = useStrings(lang);
+const blog = url(lang, 'blog/');
+const home = url(lang);
 const index = posts.findIndex((post) => postSlug(post) === postSlug(article));
 const previous = posts[index + 1];
 const next = posts[index - 1];
@@ -27,40 +33,62 @@ for (const heading of headings) {
 }
 const sectionCount = section;
 const hasToc = sectionCount >= 2;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: article.title,
+  description: article.desc[lang],
+  image: new URL(article.image.src, Astro.site).toString(),
+  datePublished: article.date,
+  inLanguage: HTML_LANG[lang],
+  keywords: article.tags.join(', '),
+  mainEntityOfPage: pageUrl,
+  author: { '@type': 'Person', '@id': `${Astro.site}#person`, name: 'Henrique Lanzoni', url: Astro.site.toString() }
+};
+
+const ui = {
+  pt: { published: 'publicado:', toc: 'índice', top: '{ui.top}', read: 'lido', tocAria: 'Índice do artigo', near: 'Artigos vizinhos', missing: '{ui.missing}',
+    ctaTitle: 'Precisa construir algo assim?', cta: 'Sou Henrique, engenheiro de software. Trabalho com automação, agentes de IA e segurança, e estou disponível para trabalho.' },
+  en: { published: 'published:', toc: 'contents', top: '↑ top', read: 'read', tocAria: 'Table of contents', near: 'More articles', missing: 'The full text of this article has not been published here yet.',
+    ctaTitle: 'Need something like this built?', cta: 'I’m Henrique, a software engineer working on automation, AI agents and security. I’m open to work.' }
+}[lang];
 ---
 
-<BlogLayout title={article.title} description={article.desc.pt} current="posts" image={article.image.src} type="article">
+<BlogLayout title={article.title} lang={lang} description={article.desc[lang]} jsonLd={jsonLd} current="posts" image={article.image.src} type="article">
   <div class:list={['post-layout', { 'has-toc': hasToc }]}>
   <canvas id="postHeroArt" class="post-hero-art" aria-hidden="true"></canvas>
   <div class="post-intro" id="post-top">
-  <a class="blog-back-link" href="/blog/">todos os artigos</a>
-  <div class="blog-breadcrumb"><a href="/blog/">blog</a><span>/</span><span>artigo</span></div>
+  <a class="blog-back-link" href={blog}>{t('blog.allPosts')}</a>
+  <div class="blog-breadcrumb"><a href={blog}>blog</a><span>/</span><span>{t('blog.article')}</span></div>
   <header class="blog-post-header">
     <h1 class="blog-page-title post-title" style={`--title-chars: ${article.title.length}`}>{article.title}</h1>
     <div class="blog-post-meta">
-      <span>publicado:</span>
-      <time datetime={article.date}>{formatDate(article.date, 'pt')}</time>
+      <span>{ui.published}</span>
+      <time datetime={article.date}>{formatDate(article.date, lang)}</time>
       <span>·</span>
-      <span>{readLabel(article.readMinutes, 'pt')}</span>
+      <span>{readLabel(article.readMinutes, lang)}</span>
     </div>
     <ul class="blog-tags">
-      {article.tags.map((tag) => <li><a href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a></li>)}
+      {article.tags.map((tag) => <li><a href={`${blog}tags/${tagSlug(tag)}/`}>{tag}</a></li>)}
     </ul>
   </header>
   <img
     class="blog-cover"
     src={article.image.src}
-    alt={article.alt.pt}
+    alt={article.alt[lang]}
     width={article.image.width}
     height={article.image.height}
+    fetchpriority="high"
   />
-  <p class="article-summary">{article.desc.pt}</p>
+  <p class="article-summary">{article.desc[lang]}</p>
   </div>
   {hasToc && (
-    <nav class="post-toc" aria-label="Índice do artigo" data-toc>
+    <nav class="post-toc" aria-label={ui.tocAria} data-toc>
       <details class="post-toc-box" data-toc-box>
         <summary class="post-toc-summary">
-          <span class="post-toc-kicker">// índice</span>
+          <span class="post-toc-kicker">// {ui.toc}</span>
           <span class="post-toc-current" data-toc-current>{tocItems[0].text}</span>
           <span class="post-toc-count"><b data-toc-count>01</b>/{String(sectionCount).padStart(2, '0')}</span>
           <span class="post-toc-chevron" aria-hidden="true"></span>
@@ -76,20 +104,28 @@ const hasToc = sectionCount >= 2;
           ))}
         </ol>
         <div class="post-toc-foot">
-          <a href="#post-top">↑ topo</a>
-          <span><b data-toc-progress>0</b>% lido</span>
+          <a href="#post-top">{ui.top}</a>
+          <span><b data-toc-progress>0</b>% {ui.read}</span>
         </div>
       </details>
       <div class="post-toc-bar" aria-hidden="true"><i data-toc-bar></i></div>
     </nav>
   )}
-  <article class="blog-post-content" lang={article.lang || 'en'}>
-    {Content ? <Content /> : <p class="blog-preparation">O texto completo deste artigo ainda não foi publicado aqui.</p>}
+  <article class="blog-post-content">
+    {Content ? <Content /> : <p class="blog-preparation">{ui.missing}</p>}
   </article>
   </div>
-  <nav class="blog-post-neighbor" aria-label="Artigos vizinhos">
+  <aside class="post-cta" aria-labelledby="post-cta-title">
+    <h2 id="post-cta-title">{ui.ctaTitle}</h2>
+    <p>{ui.cta}</p>
+    <div class="post-cta-actions">
+      <a class="button button-main" href={`${home}#contact`} data-track="post.contact">{t('hero.ctaContact')} <b aria-hidden="true">→</b></a>
+      <a class="button" href={`${home}#projects`} data-track="post.projects">{t('hero.ctaProjects')}</a>
+    </div>
+  </aside>
+  <nav class="blog-post-neighbor" aria-label={ui.near}>
     {previous ? <a href={`/blog/posts/${postSlug(previous)}/`}>← {previous.title}</a> : <span />}
-    {next ? <a href={`/blog/posts/${postSlug(next)}/`}>{next.title} →</a> : <a href="/blog/tags/">todas as tags →</a>}
+    {next ? <a href={`/blog/posts/${postSlug(next)}/`}>{next.title} →</a> : <a href={`${blog}tags/`}>{t('blog.allTags')} →</a>}
   </nav>
 </BlogLayout>
 

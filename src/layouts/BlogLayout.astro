@@ -1,69 +1,47 @@
 ---
 import '../styles/main.css';
 import '../styles/blog.css';
+import BaseHead from '../components/BaseHead.astro';
+import LangSwitch from '../components/LangSwitch.astro';
 import Logo from '../components/Logo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { HTML_LANG, url, useStrings } from '../lib/i18n.js';
 
 interface Props {
   title: string;
+  lang?: 'pt' | 'en';
   description?: string;
   current?: 'posts' | 'tags';
   image?: string;
   type?: 'website' | 'article';
+  path?: string;      // path without the language prefix, when the page exists in PT and EN
+  noindex?: boolean;
+  jsonLd?: object;
 }
 
-const {
-  title,
-  description = 'Artigos e notas de Henrique Lanzoni sobre software, automação e segurança.',
-  current,
-  image = '/favicon/og-image.png',
-  type = 'website'
-} = Astro.props;
-const pageTitle = `${title} | Henrique Lanzoni — blog`;
-const imageUrl = new URL(image, Astro.site);
+const { title, lang = 'pt', current, image, type, path, noindex, jsonLd } = Astro.props;
+const t = useStrings(lang);
+const { description = t('blog.meta') } = Astro.props;
+const alternates = path === undefined ? undefined : { pt: url('pt', path), en: url('en', path) };
+const home = url(lang);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={HTML_LANG[lang]}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050506" />
-    <meta name="description" content={description} />
-    <meta name="author" content="Henrique Lanzoni" />
-    <link rel="canonical" href={Astro.url} />
-    <link rel="alternate" type="application/rss+xml" title="Henrique Lanzoni — Artigos" href="/feed.xml" />
-    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
-    <meta property="og:type" content={type} />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Henrique Lanzoni" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:image" content={imageUrl} />
-    <meta name="twitter:card" content={image.startsWith('/favicon/') ? 'summary' : 'summary_large_image'} />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
-    <title>{pageTitle}</title>
-    <script is:inline>
-      try {
-        if (localStorage.getItem('portfolio-theme') === 'light') {
-          document.documentElement.dataset.theme = 'light';
-        }
-      } catch {}
-    </script>
+    <BaseHead title={`${title} | Henrique Lanzoni`} description={description} lang={lang} image={image} type={type} alternates={noindex ? undefined : alternates} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body class="blog-body">
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <nav class="site-nav blog-nav" aria-label="Navegação do blog">
-      <a class="brand brand-logo" href="/blog/" aria-label="Blog de Henrique Lanzoni"><Logo height={18} class="logo-full" /><Logo parts={[{ text: 'H', tone: 'base' }, { text: 'L', tone: 'accent' }]} height={24} class="logo-mark" /><span class="brand-suffix">/blog</span></a>
+    <a class="skip-link" href="#conteudo">{t('common.skip')}</a>
+    <nav class="site-nav blog-nav" aria-label={t('blog.navAria')}>
+      <a class="brand brand-logo" href={home} aria-label="Henrique Lanzoni" data-track="nav.home"><Logo height={18} class="logo-full" /><Logo parts={[{ text: 'H', tone: 'base' }, { text: 'L', tone: 'accent' }]} height={24} class="logo-mark" /></a>
       <div class="navlinks">
-        <a href="/blog/" class:list={{ active: current === 'posts' }}>posts</a>
-        <a href="/blog/tags/" class:list={{ active: current === 'tags' }}>tags</a>
-        <a href="/feed.xml">rss</a>
-        <a class="blog-home-link" href="/">henrique.lanzoni ↗</a>
-        <span class="blog-language" aria-label="Idioma atual">PT-BR</span>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Usar tema claro" title="Usar tema claro">☼</button>
+        <a class="blog-home-link" href={`${home}#projects`} data-track="nav.projects">{t('nav.projects')}</a>
+        <a href={`${home}blog/`} class:list={{ active: current === 'posts' }} data-track="nav.posts">posts</a>
+        <a href={`${home}blog/tags/`} class:list={["blog-tags-link", { active: current === "tags" }]} data-track="nav.tags">tags</a>
+        <a href={`${home}#contact`} data-track="nav.contact">{t('nav.contact')}</a>
+        <LangSwitch lang={lang} alternates={alternates ?? { pt: '/blog/', en: '/en/blog/' }} />
+        <ThemeToggle lang={lang} />
       </div>
     </nav>
     <main id="conteudo" class="blog-main">
@@ -71,19 +49,16 @@ const imageUrl = new URL(image, Astro.site);
     </main>
     <footer class="blog-footer">
       <div>
-        <a class="blog-wordmark" href="/"><Logo parts={[{ text: 'HENRIQUE', tone: 'base' }]} height={36} label="Henrique" /></a>
-        <p>Henrique Lanzoni — software engineer</p>
+        <a class="blog-wordmark" href={home}><Logo parts={[{ text: 'HENRIQUE', tone: 'base' }]} height={36} label="Henrique Lanzoni" /></a>
+        <p>{t('blog.role')}</p>
       </div>
-      <nav aria-label="Links do rodapé">
-        <a href="/">portfolio</a>
+      <nav aria-label={t('blog.footAria')}>
+        <a href={home}>portfolio</a>
         <a href="https://github.com/henriqqw" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/henrique-lanzoni-ab0828371/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="/feed.xml">RSS</a>
       </nav>
-      <small>© {new Date().getFullYear()} henrique.lanzoni</small>
+      <small>© {new Date().getFullYear()} Henrique Lanzoni</small>
     </footer>
-    <script>
-      import '../js/theme.js';
-    </script>
   </body>
 </html>

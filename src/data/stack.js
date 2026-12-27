@@ -32,11 +32,11 @@ export const STACK = [
       { icon: 'go', name: 'Go',
         use: { pt: 'backend · desktop · CLIs', en: 'backend · desktop · CLIs' },
         desc: { pt: 'Serviços concorrentes, apps desktop com Wails e ferramentas de linha de comando distribuídas como um único binário.', en: 'Concurrent services, desktop apps with Wails and command-line tools shipped as a single binary.' },
-        projects: ['Proxy0x', 'AnimeCaos', 'KhaosMCP', 'AuditFlow'] },
+        projects: ['Proxy0x', 'AnimeCaos', 'Khaos', 'AuditFlow'] },
       { icon: 'ts', name: 'TypeScript / JS',
         use: { pt: 'interfaces · servidores MCP', en: 'interfaces · MCP servers' },
         desc: { pt: 'Interfaces em React e Next.js, servidores MCP e ferramentas que rodam direto no navegador.', en: 'React and Next.js interfaces, MCP servers and tools that run straight in the browser.' },
-        projects: ['Proxy0x', 'KhaosMCP', 'Analytics Dashboard', 'Axion', 'CaosHub'] },
+        projects: ['Proxy0x', 'Khaos', 'Analytics Dashboard', 'Axion', 'CaosHub'] },
       { icon: 'html', name: 'HTML & CSS',
         use: { pt: 'sites · landing pages', en: 'sites · landing pages' },
         desc: { pt: 'Sites estáticos rápidos e acessíveis, incluindo este portfólio, feito em Astro.', en: 'Fast, accessible static sites, including this portfolio, built with Astro.' },
@@ -62,7 +62,7 @@ export const STACK = [
       { icon: 'ai', name: { pt: 'Agentes LLM & RAG', en: 'LLM Agents & RAG' },
         use: { pt: 'IA aplicada', en: 'applied AI' },
         desc: { pt: 'Agentes com function calling, servidores MCP e busca em bases próprias para respostas com contexto.', en: 'Agents with function calling, MCP servers and retrieval over private data for grounded answers.' },
-        projects: ['KhaosMCP', 'Proxy0x', 'Empório da Música Agent'] }
+        projects: ['Khaos', 'Proxy0x', 'Empório da Música Agent'] }
     ]
   },
   {
@@ -72,19 +72,19 @@ export const STACK = [
       { icon: 'docker', name: 'Docker & Linux',
         use: { pt: 'produção · self-hosted', en: 'production · self-hosted' },
         desc: { pt: 'Serviços em contêineres e servidores Linux em produção, com ambientes reproduzíveis do desenvolvimento ao deploy.', en: 'Containerised services and Linux servers in production, with reproducible environments from dev to deploy.' },
-        projects: ['KhaosMCP'] },
+        projects: ['Khaos'] },
       { icon: 'web', name: 'Nginx & Self-Hosted',
         use: { pt: 'proxy reverso · TLS', en: 'reverse proxy · TLS' },
         desc: { pt: 'Nginx como proxy reverso na frente dos serviços, em infraestrutura própria em vez de plataformas gerenciadas.', en: 'Nginx as the reverse proxy in front of services, on self-run infrastructure instead of managed platforms.' },
         projects: [] },
       { icon: 'ci', name: 'CI/CD & GitHub Actions',
         use: { pt: 'deploy contínuo', en: 'continuous deploy' },
-        desc: { pt: 'Pipelines de build e deploy automáticos. Este site sincroniza dados do GitHub e do Medium por GitHub Actions.', en: 'Automated build and deploy pipelines. This site syncs its GitHub and Medium data with GitHub Actions.' },
+        desc: { pt: 'Pipelines de build e deploy automáticos. Este site atualiza os números do GitHub por GitHub Actions.', en: 'Automated build and deploy pipelines. This site refreshes its GitHub numbers with GitHub Actions.' },
         projects: ['Ego Criativo'] },
       { icon: 'shield', name: 'Hardening & OffSec',
         use: { pt: 'segurança desde o início', en: 'security from the start' },
         desc: { pt: 'Hardening de sistemas, pentest autorizado e revisão de segurança desde a primeira linha de código.', en: 'System hardening, authorised pentesting and security review from the first line of code.' },
-        projects: ['KhaosMCP', 'WinOPT Core', 'XMLRPC Bruteforce'] }
+        projects: ['Khaos', 'WinOPT Core', 'XMLRPC Bruteforce'] }
     ]
   }
 ];

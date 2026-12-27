@@ -1,8 +1,9 @@
 ---
 import stats from '../data/github-stats.json';
 import { renderRepoStats } from '../js/github-stats.js';
+import { useStrings } from '../lib/i18n.js';
 
-const { repo } = Astro.props;
+const { repo, lang } = Astro.props;
 ---
 
-<Fragment set:html={renderRepoStats(repo, stats[repo])} />
+<Fragment set:html={renderRepoStats(repo, stats[repo], useStrings(lang))} />

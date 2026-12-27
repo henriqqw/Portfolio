@@ -1,0 +1,6 @@
+---
+import { useStrings } from '../lib/i18n.js';
+const t = useStrings(Astro.props.lang);
+---
+
+<button id="themeToggle" class="theme-toggle" type="button" data-to-light={t('theme.toLight')} data-to-dark={t('theme.toDark')} aria-label={t('theme.toLight')} title={t('theme.toLight')}>☼</button>

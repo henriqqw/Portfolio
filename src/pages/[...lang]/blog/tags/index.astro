@@ -1,0 +1,25 @@
+---
+import BlogLayout from '../../../../layouts/BlogLayout.astro';
+import { allTags } from '../../../../js/blog-data.js';
+import { langPaths, url, useStrings } from '../../../../lib/i18n.js';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = useStrings(lang);
+const blog = url(lang, 'blog/');
+---
+
+<BlogLayout title="Tags" lang={lang} path="blog/tags/" current="tags" description={t('blog.tagsMeta')}>
+  <a class="blog-back-link" href={blog}>{t('blog.allPosts')}</a>
+  <div class="blog-breadcrumb"><a href={blog}>blog</a><span>/</span><span>tags</span></div>
+  <h1 class="blog-page-title">tags<span>_</span></h1>
+  <div class="blog-tags-grid">
+    {allTags().map((tag) => (
+      <a class="blog-tag-row" href={`${blog}tags/${tag.slug}/`}>
+        <strong>#{tag.name}</strong>
+        <span class="blog-tag-rule" aria-hidden="true"></span>
+        <span class="blog-tag-count">{String(tag.count).padStart(2, '0')}</span>
+      </a>
+    ))}
+  </div>
+</BlogLayout>

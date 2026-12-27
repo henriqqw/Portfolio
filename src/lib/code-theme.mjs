@@ -4,11 +4,11 @@
 */
 const palettes = {
   dark: {
-    bg: '#0b0b0d', fg: '#e9e7e2', soft: '#c8c6c1', muted: '#8b8b92', dim: '#55555c',
+    bg: '#0b0b0d', fg: '#e9e7e2', soft: '#c8c6c1', muted: '#8b8b92', dim: '#7f7f87',
     red: '#ff2d3d', ember: '#ff7a45', gold: '#f2c14e', sage: '#9fd39a', sky: '#8fb8de'
   },
   light: {
-    bg: '#f7f0df', fg: '#1c1612', soft: '#3a2f28', muted: '#5a5349', dim: '#8b8274',
+    bg: '#f7f0df', fg: '#1c1612', soft: '#3a2f28', muted: '#5a5349', dim: '#6b6254',
     red: '#b3261e', ember: '#9d5d02', gold: '#895f02', sage: '#3f6f3a', sky: '#2f5f8a'
   }
 };
@@ -63,8 +63,8 @@ export const codeFrameTransformer = {
             { type: 'element', tagName: 'span', properties: { className: ['code-lang'] }, children: [{ type: 'text', value: lang }] },
             {
               type: 'element', tagName: 'button',
-              properties: { type: 'button', className: ['code-copy'], 'aria-label': 'copiar código', 'data-copy': '' },
-              children: [{ type: 'element', tagName: 'span', properties: { 'aria-live': 'polite' }, children: [{ type: 'text', value: 'copiar' }] }]
+              properties: { type: 'button', className: ['code-copy'], 'aria-label': 'copy code', 'data-copy': '' },
+              children: [{ type: 'element', tagName: 'span', properties: { 'aria-live': 'polite' }, children: [{ type: 'text', value: 'copy' }] }]
             }
           ]
         },

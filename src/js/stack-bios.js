@@ -2,8 +2,7 @@
   Interactive BIOS screen for the Stack section.
   Tabs follow the WAI-ARIA tabs pattern (←/→, Home/End, F1–F3); each panel
   holds a listbox driven by aria-activedescendant (↑/↓, Home/End, Enter).
-  Mouse hover/click and touch select too. Text follows <html lang>, which
-  i18n.js updates, so a MutationObserver keeps the dynamic copy in sync.
+  Mouse hover/click and touch select too. Text follows <html lang>.
 */
 import { STACK, BIOS_TEXT, text, iconSvg } from '../data/stack.js';
 
@@ -119,39 +118,18 @@ function initBios(bios) {
   bios.querySelector('[data-bios-key="tab"]').addEventListener('click', () => selectTab(state.group + 1));
   bios.querySelector('[data-bios-key="item"]').addEventListener('click', () => selectItem(state.index[state.group] + 1));
 
-  // Language: re-label everything i18n.js doesn't own
-  function renderLang() {
-    const l = lang();
-    const t = BIOS_TEXT[l];
-    bios.querySelector('[data-bios-tablist]').setAttribute('aria-label', t.tablist);
-    lists.forEach((list) => list.setAttribute('aria-label', t.list));
-    help.setAttribute('aria-label', t.help);
-    bios.querySelectorAll('[data-bios-label]').forEach((el) => { el.textContent = STACK[el.dataset.biosLabel].label[l]; });
-    bios.querySelectorAll('[data-bios-name]').forEach((el) => {
-      const [g, i] = el.dataset.biosName.split('-').map(Number);
-      el.textContent = text(STACK[g].items[i].name, l);
-    });
-    bios.querySelectorAll('[data-help-label]').forEach((el) => { el.textContent = t[el.dataset.helpLabel]; });
-    bios.querySelectorAll('[data-key-label]').forEach((el) => { el.textContent = t.keys[el.dataset.keyLabel]; });
-    if (!booting) bios.querySelector('[data-bios-status]').textContent = t.detected(total, STACK.length);
-    renderHelp(false);
-  }
-
   // POST: count modules up the first time the screen scrolls into view
-  let booting = false;
   const status = bios.querySelector('[data-bios-status]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((en) => en.isIntersecting)) return;
       io.disconnect();
-      booting = true;
       let n = 0;
       const tick = () => {
         n += 1;
         status.textContent = n < total ? `POST · ${l10nMem()} ${String(n).padStart(2, '0')}/${total}` : BIOS_TEXT[lang()].detected(total, STACK.length);
         if (n < total) setTimeout(tick, 55);
-        else booting = false;
       };
       tick();
     }, { threshold: 0.4 });
@@ -159,6 +137,5 @@ function initBios(bios) {
   }
   const l10nMem = () => (lang() === 'en' ? 'checking modules' : 'verificando módulos');
 
-  new MutationObserver(renderLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  renderLang();
+  renderHelp(false);
 }
