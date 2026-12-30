@@ -4,11 +4,11 @@
 */
 const palettes = {
   dark: {
-    bg: '#0b0b0d', fg: '#e9e7e2', soft: '#c8c6c1', muted: '#8b8b92', dim: '#7f7f87',
+    bg: '#050506', fg: '#e9e7e2', soft: '#c8c6c1', muted: '#96969d', dim: '#8a8a92',
     red: '#ff2d3d', ember: '#ff7a45', gold: '#f2c14e', sage: '#9fd39a', sky: '#8fb8de'
   },
   light: {
-    bg: '#f7f0df', fg: '#1c1612', soft: '#3a2f28', muted: '#5a5349', dim: '#6b6254',
+    bg: '#fbf6ea', fg: '#1c1612', soft: '#3a2f28', muted: '#5a5349', dim: '#665d4f',
     red: '#b3261e', ember: '#9d5d02', gold: '#895f02', sage: '#3f6f3a', sky: '#2f5f8a'
   }
 };
