@@ -14,6 +14,7 @@ export const STRINGS = {
   'theme.toDark': { pt: 'Usar tema escuro', en: 'Use dark theme' },
 
   'nav.aria': { pt: 'Navegação principal', en: 'Main navigation' },
+  'nav.home': { pt: 'início', en: 'home' },
   'nav.projects': { pt: 'projetos', en: 'projects' },
   'nav.journey': { pt: 'experiência', en: 'experience' },
   'nav.about': { pt: 'sobre', en: 'about' },
@@ -122,6 +123,9 @@ export const STRINGS = {
   'blog.footAria': { pt: 'Links do rodapé', en: 'Footer links' },
   'blog.role': { pt: 'Henrique Lanzoni — engenheiro de software', en: 'Henrique Lanzoni — software engineer' },
   'blog.intro': { pt: 'Artigos sobre software, automação e pesquisa de segurança. Textos em inglês.', en: 'Articles on software, automation and security research.' },
+  'blog.title': { pt: 'Blog de Henrique Lanzoni — Go, agentes de IA e segurança', en: 'Henrique Lanzoni’s blog — Go, AI agents and security' },
+  'blog.tagTitle': { pt: 'Artigos sobre', en: 'Articles on' },
+  'blog.tagsTitle': { pt: 'Tags do blog', en: 'Blog tags' },
   'blog.meta': { pt: 'Artigos de Henrique Lanzoni sobre Go, agentes de IA, automação e segurança, a partir de projetos reais.', en: 'Articles by Henrique Lanzoni on Go, AI agents, automation and security, drawn from real projects.' },
   'blog.filterAria': { pt: 'Filtrar artigos', en: 'Filter articles' },
   'blog.all': { pt: 'todos', en: 'all' },

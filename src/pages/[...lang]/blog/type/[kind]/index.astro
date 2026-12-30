@@ -21,7 +21,7 @@ const filtered = posts.filter((post) => articleKind(post) === kind);
 
 <BlogLayout title={label} lang={lang} current="posts" noindex>
   <a class="blog-back-link" href={blog}>{t('blog.allPosts')}</a>
-  <div class="blog-breadcrumb"><a href={blog}>blog</a><span>/</span><span>{label}</span></div>
+  <div class="blog-breadcrumb"><a href={url(lang)}>{t('nav.home')}</a><span>/</span><a href={blog}>blog</a><span>/</span><span>{label}</span></div>
   <h1 class="blog-page-title">{label}<span>_</span></h1>
   <div class="blog-topline"><span>{t('blog.byType')}</span><span>{String(filtered.length).padStart(2, '0')} posts</span></div>
   <section class="blog-post-list" aria-label={label}>

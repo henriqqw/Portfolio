@@ -6,6 +6,7 @@ import LangSwitch from '../components/LangSwitch.astro';
 import Logo from '../components/Logo.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { HTML_LANG, url, useStrings } from '../lib/i18n.js';
+import { breadcrumb, graph, page, person, webSite } from '../lib/schema.js';
 
 interface Props {
   title: string;
@@ -13,23 +14,38 @@ interface Props {
   description?: string;
   current?: 'posts' | 'tags';
   image?: string;
+  imageSize?: { width: number; height: number };
+  imageAlt?: string;
+  published?: string;
+  tags?: string[];
   type?: 'website' | 'article';
   path?: string;      // path without the language prefix, when the page exists in PT and EN
   noindex?: boolean;
-  jsonLd?: object;
+  trail?: { name: string; path: string }[];  // breadcrumb after the home page
+  schemaType?: string;
+  schema?: object;    // extra structured data (the article itself)
 }
 
-const { title, lang = 'pt', current, image, type, path, noindex, jsonLd } = Astro.props;
+const { title, lang = 'pt', current, image, type, path, noindex, imageSize, imageAlt, published, tags, trail = [], schemaType = 'CollectionPage', schema } = Astro.props;
 const t = useStrings(lang);
 const { description = t('blog.meta') } = Astro.props;
 const alternates = path === undefined ? undefined : { pt: url('pt', path), en: url('en', path) };
 const home = url(lang);
+const site = Astro.site.toString();
+const fullTitle = title.includes('Henrique Lanzoni') ? title : `${title} | Henrique Lanzoni`;
+const jsonLd = noindex ? undefined : graph(
+  webSite(site),
+  person(site),
+  page(site, { type: schemaType, path: Astro.url.pathname, title: fullTitle, description, lang }),
+  schema,
+  trail.length > 0 && breadcrumb(site, lang, trail)
+);
 ---
 
 <!doctype html>
 <html lang={HTML_LANG[lang]}>
   <head>
-    <BaseHead title={`${title} | Henrique Lanzoni`} description={description} lang={lang} image={image} type={type} alternates={noindex ? undefined : alternates} noindex={noindex} jsonLd={jsonLd} />
+    <BaseHead title={fullTitle} description={description} lang={lang} image={image} imageSize={imageSize} imageAlt={imageAlt} type={type} published={published} tags={tags} alternates={noindex ? undefined : alternates} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body class="blog-body">
     <a class="skip-link" href="#conteudo">{t('common.skip')}</a>

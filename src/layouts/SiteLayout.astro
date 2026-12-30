@@ -1,34 +1,39 @@
 ---
 import '../styles/main.css';
 import BaseHead from '../components/BaseHead.astro';
+import { postSlug, posts } from '../js/blog-data.js';
 import { HTML_LANG, url, useStrings } from '../lib/i18n.js';
+import { absolute, graph, isoDate, page, person, webSite } from '../lib/schema.js';
 
 const { lang } = Astro.props;
 const t = useStrings(lang);
 const site = Astro.site.toString();
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${site}#person`,
-      name: 'Henrique Lanzoni',
-      url: site,
-      jobTitle: lang === 'en' ? 'Software Engineer' : 'Engenheiro de Software',
-      description: t('meta.description'),
-      email: 'mailto:lanzonicmpny13@gmail.com',
-      knowsAbout: ['Go', 'Python', 'TypeScript', 'AI agents', 'Model Context Protocol', 'Automation', 'Application security'],
-      sameAs: ['https://github.com/henriqqw', 'https://www.linkedin.com/in/henrique-lanzoni-ab0828371/']
-    },
-    { '@type': 'WebSite', name: 'Henrique Lanzoni', url: new URL(url(lang), site).toString(), inLanguage: HTML_LANG[lang], publisher: { '@id': `${site}#person` } }
-  ]
-};
+const jsonLd = graph(
+  webSite(site),
+  page(site, {
+    type: 'ProfilePage', path: url(lang), title: t('meta.title'), description: t('meta.description'), lang,
+    mainEntity: { '@id': `${site}#person` },
+    hasPart: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: absolute(site, `/blog/posts/${postSlug(post)}/`),
+      datePublished: isoDate(post.date),
+      author: { '@id': `${site}#person` }
+    }))
+  }),
+  person(site, {
+    jobTitle: lang === 'en' ? 'Software Engineer' : 'Engenheiro de Software',
+    description: t('meta.description'),
+    email: 'mailto:lanzonicmpny13@gmail.com',
+    knowsAbout: ['Go', 'Python', 'TypeScript', 'AI agents', 'Model Context Protocol', 'Automation', 'Application security']
+  })
+);
 ---
 
 <!doctype html>
 <html lang={HTML_LANG[lang]}>
   <head>
-    <BaseHead title={t('meta.title')} description={t('meta.description')} lang={lang} alternates={{ pt: '/', en: '/en/' }} jsonLd={jsonLd} />
+    <BaseHead title={t('meta.title')} description={t('meta.description')} lang={lang} type="profile" imageAlt={t('meta.title')} alternates={{ pt: '/', en: '/en/' }} jsonLd={jsonLd} />
   </head>
   <body>
     <slot />

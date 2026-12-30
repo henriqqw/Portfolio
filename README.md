@@ -23,6 +23,12 @@ npm run build
 npm run preview
 ```
 
+## SEO
+
+- `src/lib/schema.js` — dados estruturados (perfil, site, artigos e trilha de navegação)
+- `src/components/BaseHead.astro` — título, descrição, canonical, idiomas, imagem de compartilhamento e ícones
+- `scripts/check-seo.mjs` — roda no fim do build e o interrompe se faltar título, canonical, sitemap, dados estruturados ou houver link quebrado
+
 ## Estrutura
 
 - `src/pages/[...lang]/` — rotas que existem em PT e EN
@@ -38,5 +44,6 @@ npm run preview
 
 - `ANALYTICS_ENDPOINT` (use `https://`) e `ANALYTICS_KEY` — sem as duas, os eventos são descartados
 - `VITE_UMAMI_WEBSITE_ID` — opcional, carrega o Umami
+- `PUBLIC_GOOGLE_VERIFICATION` — opcional, código da meta tag do Google Search Console
 
-A imagem de compartilhamento é gerada com `npm run build:og` a partir de `scripts/og-image.html`.
+A imagem de compartilhamento é gerada com `npm run build:og` a partir de `scripts/og-image.html`. Os ícones (`favicon.ico` e PNGs) saem de `public/favicon/favicon.svg` com `npm run build:favicon`.

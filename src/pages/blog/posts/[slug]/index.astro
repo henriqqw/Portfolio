@@ -4,6 +4,7 @@ import BlogPostCard from '../../../../components/BlogPostCard.astro';
 import { formatDate, readLabel } from '../../../../js/articles.js';
 import { posts, postSlug, tagSlug } from '../../../../js/blog-data.js';
 import { HTML_LANG, url, useStrings } from '../../../../lib/i18n.js';
+import { isoDate } from '../../../../lib/schema.js';
 import { getEntry, render } from 'astro:content';
 
 export function getStaticPaths() {
@@ -35,33 +36,38 @@ const sectionCount = section;
 const hasToc = sectionCount >= 2;
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
-const jsonLd = {
-  '@context': 'https://schema.org',
+const image = new URL(article.image.src, Astro.site).toString();
+const schema = {
   '@type': 'BlogPosting',
+  '@id': `${pageUrl}#article`,
   headline: article.title,
   description: article.desc[lang],
-  image: new URL(article.image.src, Astro.site).toString(),
-  datePublished: article.date,
+  image: { '@type': 'ImageObject', url: image, width: article.image.width, height: article.image.height },
+  datePublished: isoDate(article.date),
+  dateModified: isoDate(article.updated || article.date),
   inLanguage: HTML_LANG[lang],
   keywords: article.tags.join(', '),
-  mainEntityOfPage: pageUrl,
-  author: { '@type': 'Person', '@id': `${Astro.site}#person`, name: 'Henrique Lanzoni', url: Astro.site.toString() }
+  timeRequired: `PT${article.readMinutes}M`,
+  mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+  author: { '@type': 'Person', '@id': `${Astro.site}#person`, name: 'Henrique Lanzoni', url: Astro.site.toString() },
+  publisher: { '@id': `${Astro.site}#person` }
 };
+const trail = [{ name: 'Blog', path: blog }, { name: article.title, path: Astro.url.pathname }];
 
 const ui = {
-  pt: { published: 'publicado:', toc: 'índice', top: '{ui.top}', read: 'lido', tocAria: 'Índice do artigo', near: 'Artigos vizinhos', missing: '{ui.missing}',
+  pt: { by: 'por', published: 'publicado:', toc: 'índice', top: '{ui.top}', read: 'lido', tocAria: 'Índice do artigo', near: 'Artigos vizinhos', missing: '{ui.missing}',
     ctaTitle: 'Precisa construir algo assim?', cta: 'Sou Henrique, engenheiro de software. Trabalho com automação, agentes de IA e segurança, e estou disponível para trabalho.' },
-  en: { published: 'published:', toc: 'contents', top: '↑ top', read: 'read', tocAria: 'Table of contents', near: 'More articles', missing: 'The full text of this article has not been published here yet.',
+  en: { by: 'by', published: 'published:', toc: 'contents', top: '↑ top', read: 'read', tocAria: 'Table of contents', near: 'More articles', missing: 'The full text of this article has not been published here yet.',
     ctaTitle: 'Need something like this built?', cta: 'I’m Henrique, a software engineer working on automation, AI agents and security. I’m open to work.' }
 }[lang];
 ---
 
-<BlogLayout title={article.title} lang={lang} description={article.desc[lang]} jsonLd={jsonLd} current="posts" image={article.image.src} type="article">
+<BlogLayout title={article.title} lang={lang} description={article.desc[lang]} schema={schema} schemaType="WebPage" trail={trail} current="posts" image={article.image.src} imageSize={article.image} imageAlt={article.alt[lang]} published={isoDate(article.date)} tags={article.tags} type="article">
   <div class:list={['post-layout', { 'has-toc': hasToc }]}>
   <canvas id="postHeroArt" class="post-hero-art" aria-hidden="true"></canvas>
   <div class="post-intro" id="post-top">
   <a class="blog-back-link" href={blog}>{t('blog.allPosts')}</a>
-  <div class="blog-breadcrumb"><a href={blog}>blog</a><span>/</span><span>{t('blog.article')}</span></div>
+  <div class="blog-breadcrumb"><a href={home}>{t('nav.home')}</a><span>/</span><a href={blog}>blog</a><span>/</span><span>{t('blog.article')}</span></div>
   <header class="blog-post-header">
     <h1 class="blog-page-title post-title" style={`--title-chars: ${article.title.length}`}>{article.title}</h1>
     <div class="blog-post-meta">
@@ -69,6 +75,8 @@ const ui = {
       <time datetime={article.date}>{formatDate(article.date, lang)}</time>
       <span>·</span>
       <span>{readLabel(article.readMinutes, lang)}</span>
+      <span>·</span>
+      <span>{ui.by} <a href={home} rel="author">Henrique Lanzoni</a></span>
     </div>
     <ul class="blog-tags">
       {article.tags.map((tag) => <li><a href={`${blog}tags/${tagSlug(tag)}/`}>{tag}</a></li>)}

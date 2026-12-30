@@ -3,14 +3,14 @@ import BlogLayout from '../../../layouts/BlogLayout.astro';
 import BlogPostCard from '../../../components/BlogPostCard.astro';
 import BlogFilters from '../../../components/BlogFilters.astro';
 import { posts } from '../../../js/blog-data.js';
-import { langPaths, useStrings } from '../../../lib/i18n.js';
+import { langPaths, url, useStrings } from '../../../lib/i18n.js';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = useStrings(lang);
 ---
 
-<BlogLayout title="Blog" lang={lang} path="blog/" current="posts">
+<BlogLayout title={t('blog.title')} lang={lang} path="blog/" current="posts" trail={[{ name: 'Blog', path: url(lang, 'blog/') }]}>
   <section class="blog-home-hero" aria-labelledby="blog-title">
     <canvas id="blogHeroArt" class="blog-hero-canvas" aria-hidden="true"></canvas>
     <div class="blog-hero-copy">

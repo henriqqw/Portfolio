@@ -6,10 +6,11 @@
   "description": "Portfolio and local article site for Henrique Lanzoni",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-seo.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "sync:github": "node scripts/sync-github.mjs",
     "build:logo": "node scripts/build-logo.mjs",
+    "build:favicon": "node scripts/build-favicon.mjs",
     "build:og": "node scripts/build-og.mjs"
   },
   "repository": {

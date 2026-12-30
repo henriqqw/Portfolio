@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /src/
 
 Sitemap: https://henriquelanzoni.vercel.app/sitemap.xml

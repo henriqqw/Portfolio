@@ -36,6 +36,8 @@
 .blog-post-card:hover .blog-post-thumb { filter: saturate(1); }
 .blog-post-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; color: var(--muted); font-size: 0.75rem; letter-spacing: .04em; text-transform: uppercase; }
 .blog-post-kind { color: var(--red); }
+.blog-post-meta a { color: var(--text); text-underline-offset: 0.1875rem; }
+.blog-post-meta a:hover { color: var(--red); }
 .blog-post-card h2 { margin: 0; font: 400 clamp(1.15rem, 1.9vw, 1.5rem)/1.27 var(--pixel); letter-spacing: -.01em; }
 .blog-post-image { display: block; }
 .blog-title-link { text-decoration: none; }
