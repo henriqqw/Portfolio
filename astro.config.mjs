@@ -5,6 +5,9 @@ export default defineConfig({
   site: 'https://henriquelanzoni.vercel.app',
   output: 'static',
   trailingSlash: 'always',
+  // CSS goes inside each page: a page kept by a browser from before a deploy would otherwise
+  // ask for a stylesheet that no longer exists and show up as plain HTML
+  build: { inlineStylesheets: 'always' },
   markdown: {
     shikiConfig: {
       // Both themes are emitted as CSS variables; blog.css switches them with data-theme
