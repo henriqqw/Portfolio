@@ -7,7 +7,8 @@ const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = (file) => readFileSync(DIST + file, 'utf8');
 const errors = [];
 const site = read('sitemap.xml').match(/<loc>(https:\/\/[^/]+)\//)[1];
-const files = readdirSync(DIST, { recursive: true }).map((file) => file.replaceAll('\\', '/')).filter((file) => file.endsWith('.html'));
+// google<code>.html proves to Search Console who owns the site; it is not a page
+const files = readdirSync(DIST, { recursive: true }).map((file) => file.replaceAll('\\', '/')).filter((file) => file.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(file));
 const one = (html, pattern) => html.match(pattern)?.[1];
 const inDist = (path) => existsSync(DIST + decodeURI(path).slice(1).replace(/\/$/, '/index.html').replace(/^$/, 'index.html'));
 
